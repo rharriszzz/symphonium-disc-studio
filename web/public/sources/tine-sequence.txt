@@ -1,0 +1,7 @@
+Symphonium · 20-tine scale
+
+From scripts/render_physical_discs.py, lines 121–122 (MIT license, see ../LICENSE.txt)
+Each of the 20 tracks sounds once, starting at 0.1 seconds and continuing at 1.4-second intervals.
+
+sequence = [dict(track=i+1,time_seconds=.1+1.4*i) for i in range(len(notes))]
+mixes['all_20_tines'] = mix_score(sequence,round(1.4*(len(notes)-1)*RATE)+len(bank[-1]),bank)

@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Chopin · Three against two</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3eb;color:#173b3c;margin:0;font:16px/1.5 system-ui}
+main{max-width:740px;margin:4vh auto;padding:0 16px}h1{font:normal clamp(29px,5vw,44px) Georgia;margin:.25em 0}small{letter-spacing:1.5px;font-weight:bold}
+article{background:#fff;border:1px solid #d7ddd5;border-radius:18px;padding:clamp(13px,3vw,25px);margin:18px 0}
+h2{font:normal 24px Georgia;margin:0 0 10px}p{margin:8px 0 16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{border:1px solid #b9ccc6;background:#fff;color:inherit;border-radius:10px;padding:10px 13px;min-height:44px;cursor:pointer;font:600 15px system-ui}
+button:hover{background:#e1efeb}button[aria-pressed=true],#play{background:#105758;color:white;border-color:#105758}
+input{flex:1;min-width:70px;accent-color:#105758}
+#transport{background:#edf3ef;padding:12px;border-radius:12px}
+#score{font-size:clamp(1.125rem,1.6vw,1.25rem);font-weight:550;color:#125656;text-underline-offset:.2em}
+#bar{margin:16px 0 6px;font-weight:600}
+#desc{min-height:5em}footer{color:#405d5b;font-size:14px;margin-top:16px}
+</style></head><body><main>
+<small>FRÉDÉRIC CHOPIN &nbsp; / &nbsp; ONE-TURN STUDIES</small>
+<h1>Trois Nouvelles Études</h1>
+<div id="studies" class="row"></div>
+<article>
+<h2 id="title"></h2>
+<p><a id="score" target="_blank" rel="noopener"></a></p>
+<p id="about"></p>
+<div class="row" id="choices"></div><p id="desc"></p>
+<div id="transport" class="row"><button id="play">Play</button><input id="seek" type="range" aria-label="Position" min="0" max="28.125" step=".001" value="0"><span id="time">0:00</span><button id="again">Restart</button></div>
+<div id="bar"></div>
+<svg id="rhythm" style="width:100%;display:block" viewBox="0 0 500 86" aria-label="Attacks in the current bar"></svg>
+<p id="guide" role="status"></p>
+<div class="row" id="jump"></div>
+</article>
+<footer>Choose any version to hear it from the current position. The dots show attack times in each bar. A hollow red circle marks a time when the piano has an attack and the selected version has none in either row. The music box has one volume for all tines. Each 28.126-second preview assumes every pluck succeeds. Wheel reset and small-hole entry remain untested.
+<p>Piano sketches after Ignaz Friedman’s 1915 edition, pp. 34–40. Some ornaments and articulation are simplified. No. 3 uses the revised bass timing here. The piano uses a sample-free struck-string model. Score links identify the source of each version. Project rights reserved.</p></footer>
+</main><script>
+const data=AUDIO_DATA,marks=MARK_DATA
+const scores=STUDY_SCORES
+const groups=STUDY_GROUPS
+const names=STUDY_NAMES
+const titles=['No. 1 in F minor','No. 2 in A♭ major','No. 3 in D♭ major']
+const about=['Bars 31–37 twice. Listen for three treble notes against four bass pulses in each half of the bar.','Bars 1–16. Three treble attacks against two bass pulses per beat. The first triplet begins with a rest.','Two variations with a shared lead-in. Listen for the even eighth notes under the sustained tune. The gaps are clearest in bars 50 and 54.']
+const texts=STUDY_TEXTS
+const el=id=>document.getElementById(id),sec=28.126
+let study=1,last="",ctx,src,zero=0,pos=0,serial=0,choice=0,bank=[],buttons=[]
+function now(){return src?Math.min(sec,ctx.currentTime-zero):pos}
+function pause(){pos=now();serial++;if(src){src.onended=null;src.stop();src.disconnect();src=null}el('play').textContent='Play'}
+async function play(t){
+ pause();pos=t>=sec?0:t
+ const job=serial,j=choice
+ ctx??=new AudioContext()
+ await ctx.resume()
+ bank[j]??=fetch(data[j]).then(r=>{
+  if(!r.ok)throw Error('Audio unavailable')
+  return r.arrayBuffer()
+ }).then(bytes=>ctx.decodeAudioData(bytes))
+ let buffer
+ try{buffer=await bank[j]}catch{
+  bank[j]=null
+  if(job===serial)el('guide').textContent='Audio unavailable. Press Play to retry.'
+  return
+ }
+ el('guide').textContent=''
+ if(job!==serial)return
+ src=ctx.createBufferSource();src.buffer=buffer;src.connect(ctx.destination)
+ src.onended=()=>{if(job===serial){src=null;pos=0;el('play').textContent='Play'}}
+ zero=ctx.currentTime-pos;src.start(0,pos);el('play').textContent='Pause'
+}
+const bars=[Array.from({length:14},(_,i)=>31+i%7),Array.from({length:16},(_,i)=>i+1),[25,26,27,28,47,48,49,50,51,52,53,54,25,26,27,28,55,56,57,58,59,60]]
+function button(box,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;el(box).append(b);return b}
+function mark(j){
+ choice=j;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',groups[study][i]===j))
+ el('desc').textContent=texts[j]
+}
+async function choose(j){mark(j);await play(now())}
+function selectStudy(n){
+ pause();study=n;pos=0
+ el('score').textContent=scores[n][0]
+ el('score').href=scores[n][1]
+ el('score').onclick=pause
+ el('title').textContent=titles[n];el('about').textContent=about[n]
+ Array.from(el('studies').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ el('choices').replaceChildren()
+ el('guide').textContent=''
+ buttons=groups[n].map(j=>button('choices',names[j],()=>choose(j)))
+ el('jump').replaceChildren()
+ for(const i of [[5,6,13],[1,6,15],[2,7,11,19]][n])
+  button('jump','Bar '+bars[n][i]+(i===13&&n===0?' · return':''),()=>play(i*sec/bars[n].length))
+ mark(groups[n][0]);draw(0)
+}
+function draw(t){
+ const total=bars[study].length,bar=Math.min(total-1,Math.floor(t*total/sec+.000001)),local=t*total/sec-bar
+ if(last!==choice+'-'+bar){
+  last=choice+'-'+bar
+  el('bar').textContent='Bar '+bars[study][bar]+'   ·   '+(bar+1)+' of '+total
+  const notes=j=>marks[j].map(([s,l])=>[Math.round((s*total/sec-bar)*120),l]).filter(([s])=>s>=0&&s<120)
+  const ref=notes(groups[study].at(-1)),cur=notes(choice)
+  let lines='<text x="0" y="29" fill="#153f41">'+(study===2?'Upper':'Treble')+'</text><text x="0" y="69" fill="#153f41">'+(study===2?'Lower':'Bass')+'</text>'
+  const units=[2,2,3][study]
+  for(let i=0;i<=units;i++)lines+='<path stroke="#cedad3" d="M'+(75+408*i/units)+' 5v74"/>'
+  const dot=(s,l,fill,stroke)=>'<circle cx="'+(75+s*3.4)+'" cy="'+(24+l*40)+'" r="7" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'
+  for(const [s,l] of ref)if(!cur.some(([a])=>a===s))lines+=dot(s,l,'white','#b95531')
+  for(const [s,l] of cur)lines+=dot(s,l,l?'#c08030':'#145959','none')
+  el('rhythm').innerHTML=lines+'<path id="cursor" d="M0 4v76" stroke="#123e40" stroke-width="2"/>'
+ }
+ el('cursor').setAttribute('transform','translate('+(75+local*408)+' 0)')
+}
+el('play').onclick=()=>src?pause():play(pos)
+el('again').onclick=()=>play(0)
+el('seek').oninput=e=>{if(src)play(+e.target.value);else pos=+e.target.value}
+function tick(){
+ const t=now();el('seek').value=t;el('time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')
+ draw(t);requestAnimationFrame(tick)
+}
+titles.forEach((v,i)=>button('studies','No. '+(i+1),()=>selectStudy(i)))
+const initial=Number(new URLSearchParams(location.search).get('study'))
+selectStudy([1,2,3].includes(initial)?initial-1:1);tick()
+</script></body></html>

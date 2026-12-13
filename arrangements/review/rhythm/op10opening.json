@@ -1,0 +1,741 @@
+{
+  "title": "Opening · both hands",
+  "revolution_seconds": 28.126,
+  "events": [
+    {
+      "time_seconds": 0.0,
+      "track": 5,
+      "note": "G4",
+      "voice": "theme",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 0.85230303,
+      "track": 8,
+      "note": "C5",
+      "voice": "theme",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 0.85230303,
+      "track": 10,
+      "note": "E5",
+      "voice": "support",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 1.278454545,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 1.704606061,
+      "track": 7,
+      "note": "B4",
+      "voice": "theme",
+      "target": "B4"
+    },
+    {
+      "time_seconds": 1.704606061,
+      "track": 3,
+      "note": "E4",
+      "voice": "support",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 2.130757576,
+      "track": 8,
+      "note": "C5",
+      "voice": "theme",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 2.130757576,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 2.556909091,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 2.556909091,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 2.983060606,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 3.409212121,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 3.835363636,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 4.261515152,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 4.687666667,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 4.687666667,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 5.113818182,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 5.113818182,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 5.539969697,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 5.539969697,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 5.966121212,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 5.966121212,
+      "track": 3,
+      "note": "E4",
+      "voice": "support",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 6.392272727,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 6.818424242,
+      "track": 3,
+      "note": "E4",
+      "voice": "support",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 7.244575758,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 7.670727273,
+      "track": 10,
+      "note": "E5",
+      "voice": "inner",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 7.670727273,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C3"
+    },
+    {
+      "time_seconds": 8.096878788,
+      "track": 11,
+      "note": "F5",
+      "voice": "theme",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 8.096878788,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 8.523030303,
+      "track": 11,
+      "note": "F5",
+      "voice": "theme",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 8.949181818,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 8.949181818,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 9.375333333,
+      "track": 13,
+      "note": "A5",
+      "voice": "theme",
+      "target": "A5"
+    },
+    {
+      "time_seconds": 9.375333333,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G2"
+    },
+    {
+      "time_seconds": 9.801484848,
+      "track": 4,
+      "note": "F4",
+      "voice": "inner",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 9.801484848,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 10.227636364,
+      "track": 5,
+      "note": "G4",
+      "voice": "inner",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 10.653787879,
+      "track": 12,
+      "note": "G5",
+      "voice": "theme",
+      "target": "G5"
+    },
+    {
+      "time_seconds": 10.653787879,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 11.079939394,
+      "track": 11,
+      "note": "F5",
+      "voice": "theme",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 11.079939394,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C3"
+    },
+    {
+      "time_seconds": 11.506090909,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 11.506090909,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 11.932242424,
+      "track": 7,
+      "note": "B4",
+      "voice": "theme",
+      "target": "B4"
+    },
+    {
+      "time_seconds": 12.358393939,
+      "track": 8,
+      "note": "C5",
+      "voice": "theme",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 12.358393939,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 12.784545455,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 12.784545455,
+      "track": 6,
+      "note": "A4",
+      "voice": "support",
+      "target": "A4"
+    },
+    {
+      "time_seconds": 13.21069697,
+      "track": 7,
+      "note": "B4",
+      "voice": "support",
+      "target": "B4"
+    },
+    {
+      "time_seconds": 13.636848485,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 14.063,
+      "track": 7,
+      "note": "B4",
+      "voice": "support",
+      "target": "B4"
+    },
+    {
+      "time_seconds": 14.489151515,
+      "track": 6,
+      "note": "A4",
+      "voice": "support",
+      "target": "A4"
+    },
+    {
+      "time_seconds": 14.91530303,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 14.91530303,
+      "track": 7,
+      "note": "B4",
+      "voice": "support",
+      "target": "B4"
+    },
+    {
+      "time_seconds": 15.341454545,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 15.341454545,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 15.767606061,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 15.767606061,
+      "track": 7,
+      "note": "B4",
+      "voice": "support",
+      "target": "B4"
+    },
+    {
+      "time_seconds": 16.193757576,
+      "track": 8,
+      "note": "C5",
+      "voice": "theme",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 16.193757576,
+      "track": 10,
+      "note": "E5",
+      "voice": "support",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 16.619909091,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 17.046060606,
+      "track": 3,
+      "note": "E4",
+      "voice": "support",
+      "target": "E4"
+    },
+    {
+      "time_seconds": 17.472212121,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 17.898363636,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 17.898363636,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C3"
+    },
+    {
+      "time_seconds": 18.324515152,
+      "track": 11,
+      "note": "F5",
+      "voice": "theme",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 18.324515152,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C4"
+    },
+    {
+      "time_seconds": 18.750666667,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 19.176818182,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 19.176818182,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C4"
+    },
+    {
+      "time_seconds": 19.602969697,
+      "track": 11,
+      "note": "F5",
+      "voice": "theme",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 19.602969697,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F3"
+    },
+    {
+      "time_seconds": 20.029121212,
+      "track": 12,
+      "note": "G5",
+      "voice": "theme",
+      "target": "G5"
+    },
+    {
+      "time_seconds": 20.029121212,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C4"
+    },
+    {
+      "time_seconds": 20.455272727,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 20.881424242,
+      "track": 11,
+      "note": "F5",
+      "voice": "theme",
+      "target": "F5"
+    },
+    {
+      "time_seconds": 20.881424242,
+      "track": 8,
+      "note": "C5",
+      "voice": "support",
+      "target": "C4"
+    },
+    {
+      "time_seconds": 21.307575758,
+      "track": 13,
+      "note": "A5",
+      "voice": "theme",
+      "target": "A5"
+    },
+    {
+      "time_seconds": 21.307575758,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F3"
+    },
+    {
+      "time_seconds": 21.733727273,
+      "track": 8,
+      "note": "C5",
+      "voice": "inner",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 21.733727273,
+      "track": 9,
+      "note": "D5",
+      "voice": "support",
+      "target": "D4"
+    },
+    {
+      "time_seconds": 22.159878788,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 22.586030303,
+      "track": 8,
+      "note": "C5",
+      "voice": "inner",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 22.586030303,
+      "track": 9,
+      "note": "D5",
+      "voice": "support",
+      "target": "D4"
+    },
+    {
+      "time_seconds": 23.012181818,
+      "track": 5,
+      "note": "G4",
+      "voice": "inner",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 23.012181818,
+      "track": 12,
+      "note": "G5",
+      "voice": "support",
+      "target": "G3"
+    },
+    {
+      "time_seconds": 23.438333333,
+      "track": 8,
+      "note": "C5",
+      "voice": "inner",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 23.438333333,
+      "track": 9,
+      "note": "D5",
+      "voice": "support",
+      "target": "D4"
+    },
+    {
+      "time_seconds": 23.694024242,
+      "track": 4,
+      "note": "F4",
+      "voice": "inner",
+      "target": "F#5"
+    },
+    {
+      "time_seconds": 23.864484848,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 24.290636364,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 24.290636364,
+      "track": 2,
+      "note": "D4",
+      "voice": "support",
+      "target": "D4"
+    },
+    {
+      "time_seconds": 24.716787879,
+      "track": 4,
+      "note": "F4",
+      "voice": "inner",
+      "target": "F#4"
+    },
+    {
+      "time_seconds": 24.716787879,
+      "track": 6,
+      "note": "A4",
+      "voice": "support",
+      "target": "A3"
+    },
+    {
+      "time_seconds": 25.142939394,
+      "track": 8,
+      "note": "C5",
+      "voice": "inner",
+      "target": "C5"
+    },
+    {
+      "time_seconds": 25.142939394,
+      "track": 9,
+      "note": "D5",
+      "voice": "support",
+      "target": "D4"
+    },
+    {
+      "time_seconds": 25.398630303,
+      "track": 4,
+      "note": "F4",
+      "voice": "inner",
+      "target": "F#5"
+    },
+    {
+      "time_seconds": 25.569090909,
+      "track": 10,
+      "note": "E5",
+      "voice": "theme",
+      "target": "E5"
+    },
+    {
+      "time_seconds": 25.995242424,
+      "track": 9,
+      "note": "D5",
+      "voice": "theme",
+      "target": "D5"
+    },
+    {
+      "time_seconds": 25.995242424,
+      "track": 2,
+      "note": "D4",
+      "voice": "support",
+      "target": "D4"
+    },
+    {
+      "time_seconds": 26.421393939,
+      "track": 12,
+      "note": "G5",
+      "voice": "theme",
+      "target": "G5"
+    },
+    {
+      "time_seconds": 26.421393939,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 26.847545455,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    },
+    {
+      "time_seconds": 27.27369697,
+      "track": 4,
+      "note": "F4",
+      "voice": "support",
+      "target": "F4"
+    },
+    {
+      "time_seconds": 27.699848485,
+      "track": 5,
+      "note": "G4",
+      "voice": "support",
+      "target": "G4"
+    }
+  ]
+}

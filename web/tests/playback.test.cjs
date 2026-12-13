@@ -1,0 +1,348 @@
+// Run with node tests/playback.test.cjs. Uses the real player UI handlers
+// with a deterministic clock, fake Web Audio and a minimal DOM. No audio files.
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+const root = path.resolve(__dirname, '..')
+const web = fs.existsSync(path.join(root, 'public/player.js'))
+const read = name => fs.readFileSync(path.join(root, web ? 'public' : 'listening', name), 'utf8')
+
+function fixture(plans = [], query = '') {
+  let ms = 0, activated = false, loads = 0, failLoads = 0
+  const contexts = [], nodes = [], timers = new Map(), elements = new Map()
+  function timer(fn, delay, repeat = false) {
+    const key = Symbol()
+    timers.set(key, {fn, at:ms+delay, interval:repeat ? delay : 0})
+    return key
+  }
+  async function advance(delta) {
+    const end = ms + delta
+    while (true) {
+      await new Promise(resolve => setImmediate(resolve))
+      const next = [...timers].filter(([,t]) => t.at <= end).sort((a,b) => a[1].at-b[1].at)[0]
+      if (!next) break
+      const [key,t] = next
+      ms = t.at
+      if (t.interval) t.at += t.interval
+      else timers.delete(key)
+      t.fn()
+    }
+    ms = end
+  }
+  class Context {
+    constructor(...args) {
+      assert.equal(args.length, 0)
+      this.plan = plans.shift() || {}
+      this.state = 'suspended'
+      this.sampleRate = 44100
+      this.from = ms
+      this.gesture = activated
+      this.decodes = 0
+      contexts.push(this)
+    }
+    get currentTime() { return this.frozen ?? (ms-this.from)/1000 }
+    resume() {
+      this.resumeGesture = activated
+      if (this.plan.hang) return new Promise(()=>{})
+      if (this.plan.blocked) return Promise.reject(Object.assign(Error('Tap required'),{name:'NotAllowedError'}))
+      this.state = 'running'
+      if (this.plan.freeze) this.frozen = 0
+      return Promise.resolve()
+    }
+    close() { this.state = 'closed'; return Promise.resolve() }
+    decodeAudioData() {
+      ++this.decodes
+      if (this.plan.decode) return this.plan.decode(this.decodes)
+      return Promise.resolve({duration:30})
+    }
+    createBufferSource() {
+      const node = {
+        connect(){}, disconnect(){this.detached=true},
+        start(when,offset){this.when=when;this.offset=offset},
+        stop(t){this.until=t;this.stopped=true}
+      }
+      nodes.push(node)
+      return node
+    }
+  }
+  class Element extends EventTarget {
+    constructor() {
+      super()
+      this.children=[];this.value='';this.textContent='';this.dataset={}
+      this.classList={toggle(){}}
+    }
+    append(...children){this.children.push(...children)}
+    replaceChildren(...children){this.children=children}
+    setAttribute(){} remove(){} scrollIntoView(){} add(){}
+    click(){if(!this.disabled)this.onclick?.()}
+  }
+  const el = id => {
+    if (!elements.has(id)) elements.set(id, new Element())
+    return elements.get(id)
+  }
+  const document = Object.assign(new Element(),{
+    hidden:false, visibilityState:'visible',getElementById:el,
+    createElement:()=>new Element(), querySelectorAll:()=>[],
+    head:{append(script){
+      ++loads
+      if(failLoads){--failLoads;script.onerror();return}
+      const key=script.src.split('/')[1].split('.')[0]
+      run('clips['+JSON.stringify(key)+']="YQ=="')
+      script.onload()
+    }}
+  })
+  const window = new Element()
+  window.getSelection=()=>null
+  const track=k=>({k,title:k,body:'',comparison:true,spec:'',kind:'Music box'})
+  const pieces=['delayed','second','third'].map(k=>({
+    title:k,by:'test',tag:'',group:'Favorites',tracks:[track(k)],links:[]
+  }))
+  pieces[0].title='First demo' // initial title in the hosted player
+  pieces[0].tracks.push(track('short'))
+  pieces[0].tracks[0].startDelay=.3
+  pieces[0].tracks[0].rhythm=true
+  pieces[0].tracks[0].earlier='short'
+  const env=vm.createContext({
+    window, document, navigator:{userAgent:'iPhone'}, performance:{now:()=>ms},
+    atob, URL, URLSearchParams, AbortController, AudioContext:Context,
+    setTimeout:timer,setInterval:(fn,n)=>timer(fn,n,true),clearTimeout:k=>timers.delete(k),
+    cancelAnimationFrame(){},requestAnimationFrame(){},innerWidth:1024,
+    matchMedia:()=>({matches:false}),Option:Element,location:new URL('https://example.org/'+query),
+    history:{replaceState(){}},createDiscView:()=>({select(){},rotate(){}}),
+    discs:{layouts:{}},pieces,durations:{'delayed':28,'delayedp':28,short:24,second:28,third:28},
+    async fetch(){++loads;if(failLoads){--failLoads;throw Error('Offline')}return {ok:true,arrayBuffer:async()=>new ArrayBuffer(1)}}
+  })
+  function run(code){return vm.runInContext(code,env)}
+  run(read('playback.js'))
+  if(web)run(read('player.js'))
+  else for(const m of read('index.html').matchAll(/<script>([\s\S]*?)<\/script>/g))run(m[1])
+  function tap(id){
+    activated=true
+    try{(typeof id==='string'?el(id):id).click()}finally{activated=false}
+  }
+  function visible(show){
+    document.hidden=!show
+    document.visibilityState=show?'visible':'hidden'
+    document.dispatchEvent(new Event('visibilitychange'))
+  }
+  return {run,advance,tap,el,contexts,nodes,visible,window,
+    get loads(){return loads},failNextLoad(){failLoads++}}
+}
+
+test('lock with a running clock, unlock and one Play tap restore position and activation',async()=>{
+  const f=fixture()
+  f.tap('play')
+  assert.equal(f.run('audio.playing'),false)
+  await f.advance(3400)
+  const at=f.run('now()')
+  assert.ok(at>3)
+  f.visible(false)
+  await f.advance(60000)
+  f.visible(true)
+  assert.equal(f.el('play').textContent,'Play')
+  assert.equal(f.contexts.length,1)
+  assert.equal(f.contexts[0].state,'closed')
+  assert.equal(f.run('now()'),at)
+  f.tap('play')
+  assert.ok(f.contexts[1].gesture && f.contexts[1].resumeGesture)
+  await f.advance(50)
+  assert.equal(f.nodes[1].offset,at)
+  assert.equal(f.el('play').textContent,'Pause')
+  assert.match(f.run('audio.report(id())'),/44100 Hz[\s\S]+Advancing[\s\S]+Page hidden/)
+})
+
+for(const state of ['interrupted','closed','suspended']){
+  test(state+' statechange invalidates context and ignores obsolete callbacks',async()=>{
+    const f=fixture()
+    f.tap('play');await f.advance(900)
+    const old=f.contexts[0],late=old.onstatechange
+    old.state=state;late()
+    f.tap('play');await f.advance(50);late()
+    assert.equal(f.contexts.length,2)
+    assert.equal(f.run('audio.playing'),true)
+    assert.ok(f.nodes[0].detached)
+  })
+}
+
+test('persisted pageshow and pagehide preserve a paused position',async()=>{
+  const f=fixture()
+  f.tap('play');await f.advance(2100);f.tap('play')
+  const t=f.run('now()')
+  f.window.dispatchEvent(new Event('pagehide'))
+  f.window.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}))
+  f.tap('play');await f.advance(55)
+  assert.equal(f.nodes.at(-1).offset,t)
+  assert.equal(f.contexts.length,2)
+})
+
+test('rejected decode is evicted and retry loads fresh bytes',async()=>{
+  const f=fixture([{decode:n=>n===1?Promise.reject(Error('Bad data')):Promise.resolve({duration:30})}])
+  f.tap('play');await f.advance(100)
+  assert.match(f.el('status').textContent,/decode/)
+  assert.equal(f.run('audio.active'),false)
+  f.tap('play');await f.advance(100)
+  assert.equal(f.loads,2)
+  assert.equal(f.nodes.length,1)
+  assert.match(f.run('audio.report(id())'),/Bad data/)
+})
+
+test('load error followed by Play retries the same clip',async()=>{
+  const f=fixture()
+  f.failNextLoad();f.tap('play');await f.advance(100)
+  assert.match(f.el('status').textContent,/load/)
+  f.tap('play');await f.advance(100)
+  assert.equal(f.loads,2)
+  assert.equal(f.nodes.length,1)
+})
+
+for (const plan of [{freeze:true},{hang:true}]) {
+  test((plan.freeze?'running with frozen clock':'resume never resolves')+' triggers bounded replacement', async()=>{
+    const f=fixture([plan])
+    f.tap('play');await f.advance(500)
+    assert.equal(f.nodes.length,0)
+    assert.equal(f.run('audio.playing'),false)
+    await f.advance(1300)
+    assert.equal(f.contexts.length,2)
+    assert.equal(f.nodes.length,1)
+    assert.equal(f.run('audio.playing'),true)
+  })
+}
+
+test('persistent failure stops retrying, next user gesture starts a fresh session',async()=>{
+  const f=fixture([{hang:true},{blocked:true}])
+  f.tap('play');await f.advance(6000)
+  assert.equal(f.contexts.length,2)
+  assert.match(f.el('status').textContent,/Tap Play/)
+  f.tap('play');await f.advance(60)
+  assert.ok(f.contexts[2].resumeGesture)
+  assert.equal(f.nodes.length,1)
+})
+
+test('clock stalls in mid-track despite running state',async()=>{
+  const f=fixture()
+  f.tap('play');await f.advance(3100)
+  f.contexts[0].frozen=f.contexts[0].currentTime
+  const t=f.run('now()')
+  await f.advance(2100)
+  assert.equal(f.el('play').textContent,'Play')
+  assert.match(f.run('audio.report(id())'),/clock stopped/)
+  f.tap('play');await f.advance(100)
+  assert.equal(f.nodes.at(-1).offset,t)
+})
+
+test('rapid Play taps do not overlap or skip, switching cancels late decodes',async()=>{
+  let release
+  const f=fixture([{decode:n=>n===1?new Promise(r=>release=r):Promise.resolve({duration:30})}])
+  for(let i=0;i<6;i++)f.tap('play')
+  await f.advance(100)
+  assert.equal(f.loads,1)
+  f.run('select(1,0)');await f.advance(100)
+  release({duration:30});await f.advance(100)
+  assert.equal(f.run('id()'),'second')
+  assert.equal(f.nodes.length,1)
+  assert.equal(f.nodes[0].offset,0)
+  assert.equal(f.nodes[0].when,.1+.025)
+})
+
+test('lock during pending decode prevents a late start; playlist resumes and advances once',async()=>{
+  let release
+  const f=fixture([{decode:()=>new Promise(r=>release=r)}])
+  f.tap('queue');await f.advance(60)
+  f.visible(false);f.visible(true)
+  f.tap('play');await f.advance(100)
+  release({duration:30});await f.advance(100)
+  assert.equal(f.nodes.length,1)
+  const end=f.nodes[0].onended
+  end();end();await f.advance(100)
+  assert.equal(f.run('id()'),'second')
+  assert.equal(f.nodes.length,2)
+  f.nodes[1].onended();await f.advance(100)
+  assert.equal(f.run('id()'),'third')
+  f.nodes[2].onended()
+  assert.equal(f.run('queue.length'),0)
+  assert.equal(f.run('audio.active'),false)
+})
+
+test('seek, comparison, repeat, startup margin and eight-second join',async()=>{
+  const f=fixture()
+  f.tap('play');await f.advance(1000)
+  assert.equal(f.nodes[0].when,.325)
+  assert.equal(f.nodes[0].loopEnd,28)
+  if(web)f.tap('repeat')
+  else {f.el('repeat').checked=true;f.el('repeat').onchange()}
+  assert.ok(f.nodes[0].loop)
+  f.el('seek').value='8.75'
+  f.el('seek').onchange({target:f.el('seek')});await f.advance(100)
+  assert.equal(f.nodes.at(-1).offset,8.75)
+  const t=f.run('now()')
+  f.tap('compare');await f.advance(100)
+  assert.equal(f.nodes.at(-1).offset,t)
+  assert.equal(f.run('id()'),'delayedp')
+  f.tap('join');await f.advance(100)
+  const last=f.nodes.at(-1)
+  assert.equal(last.offset,24)
+  assert.ok(last.loop)
+  assert.equal(last.until-last.when,8)
+})
+
+test('a hung decode times out and Play retries, even if the old decoder finishes later',async()=>{
+  let release
+  const f=fixture([{decode:n=>n===1?new Promise(r=>release=r):Promise.resolve({duration:30})}])
+  f.tap('play');await f.advance(10100)
+  assert.equal(f.el('play').disabled,false)
+  assert.match(f.run('audio.report(id())'),/decode timed out/)
+  f.tap('play');await f.advance(90)
+  release({duration:4});await f.advance(100)
+  assert.equal(f.nodes.length,1)
+  assert.equal(f.nodes[0].loopEnd,28)
+})
+
+test('unlock halfway through Hear the join keeps only the remaining preview',async()=>{
+  const f=fixture()
+  f.tap('join');await f.advance(5025)
+  f.visible(false);f.visible(true)
+  f.tap('play');await f.advance(100)
+  const node=f.nodes.at(-1)
+  assert.equal(node.offset,1)
+  assert.ok(Math.abs(node.until-node.when-3)<1e-6)
+  node.onended()
+  assert.equal(f.run('audio.active'),false)
+})
+
+test('a failed playlist item can be retried without skipping or losing the queue',async()=>{
+  const f=fixture()
+  f.tap('queue');await f.advance(100)
+  f.failNextLoad();f.nodes[0].onended();await f.advance(100)
+  assert.equal(f.run('id()'),'second')
+  assert.equal(f.run('queue.length'),3)
+  f.tap('play');await f.advance(100);f.nodes.at(-1).onended();await f.advance(100)
+  assert.equal(f.run('id()'),'third')
+})
+
+test('Reset audio and play replaces even an advancing context on a user gesture',async()=>{
+  const f=fixture()
+  f.tap('play');await f.advance(1050)
+  const t=f.run('now()')
+  const button=f.el('audioDiagnostics').children.find(e=>e.textContent==='Reset audio and play')
+  f.tap(button);await f.advance(100)
+  assert.ok(f.contexts[1].resumeGesture)
+  assert.equal(f.contexts.length,2)
+  assert.equal(f.contexts[0].state,'closed')
+  assert.equal(f.nodes[1].offset,t)
+})
+
+if(web)test('sign-in keeps bookmarks but never forwards an arbitrary destination',()=>{
+  const destination=f=>new URL(f.el('signin').href,'https://example.org/').searchParams.get('return_to')
+  assert.equal(destination(fixture()),'/')
+  assert.equal(destination(fixture([],'?track=second&piano=1&edition=public')),'/?track=second&piano=1')
+  assert.equal(destination(fixture([],'?collection=factory')),'/?collection=factory')
+  assert.equal(destination(fixture([],'?track=//example.net&return_to=//example.net')),'/')
+  const f=fixture([],'?track=members-only&piano=1')
+  assert.equal(destination(f),'/?track=members-only&piano=1')
+  assert.match(f.el('accessNote').textContent,/outside/)
+  f.run('select(1,0)')
+  assert.equal(destination(f),'/?track=second')
+  assert.doesNotMatch(f.el('accessNote').textContent,/outside/)
+})

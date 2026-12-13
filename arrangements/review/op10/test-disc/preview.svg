@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7.7in" height="7.7in" viewBox="0 0 7.7000 7.7000">
+<style>.cut{fill:none;stroke:#000;stroke-width:0.006}.guide{fill:none;stroke:#888;stroke-width:0.002;stroke-dasharray:0.025 0.025}.label{font-family:Arial,sans-serif;font-size:0.07px;text-anchor:middle;dominant-baseline:middle}</style>
+<g id="cut">
+<circle class="cut" cx="3.8500" cy="3.8500" r="3.5000" />
+<circle class="cut" cx="3.8500" cy="3.8500" r="0.1000" />
+<polygon class="cut" points="7.173000,3.895000 7.273000,3.895000 7.273000,3.805000 7.173000,3.805000" />
+<polygon class="cut" points="7.171769,3.748996 7.271673,3.744604 7.267720,3.654691 7.167816,3.659083" />
+<polygon class="cut" points="7.164127,3.603188 7.263741,3.594411 7.255842,3.504759 7.156228,3.513535" />
+<polygon class="cut" points="7.150087,3.457855 7.249220,3.444712 7.237391,3.355493 7.138258,3.368636" />
+<polygon class="cut" points="7.129678,3.313280 7.228137,3.295795 7.212401,3.207182 7.113941,3.224667" />
+<polygon class="cut" points="7.102937,3.169741 7.200534,3.147948 7.180920,3.060111 7.083324,3.081904" />
+<polygon class="cut" points="7.069918,3.027515 7.166463,3.001456 7.143010,2.914565 7.046465,2.940624" />
+<polygon class="cut" points="7.030683,2.886876 7.125991,2.856602 7.098744,2.770825 7.003437,2.801100" />
+<polygon class="cut" points="6.985309,2.748097 7.079195,2.713665 7.048206,2.629168 6.954321,2.663600" />
+<polygon class="cut" points="6.933883,2.611444 7.026165,2.572922 6.991496,2.489868 6.899213,2.528390" />
+<polygon class="cut" points="6.876504,2.477182 6.967005,2.434644 6.928721,2.353193 6.838219,2.395731" />
+<polygon class="cut" points="6.813283,2.345570 6.901829,2.299098 6.860003,2.219407 6.771458,2.265879" />
+<polygon class="cut" points="6.744342,2.216862 6.830761,2.166546 6.785476,2.088769 6.699057,2.139086" />
+<polygon class="cut" points="6.669814,2.091307 6.753940,2.037243 6.705282,1.961530 6.621157,2.015594" />
+<polygon class="cut" points="6.589844,1.969146 6.671513,1.911439 6.619577,1.837937 6.537907,1.895644" />
+<polygon class="cut" points="6.504584,1.850616 6.583640,1.789377 6.528525,1.718227 6.449469,1.779466" />
+<polygon class="cut" points="6.414201,1.735945 6.490491,1.671293 6.432304,1.602632 6.356014,1.667284" />
+<polygon class="cut" points="6.318868,1.625355 6.392244,1.557414 6.331098,1.491376 6.257721,1.559316" />
+<polygon class="cut" points="6.218769,1.519059 6.289090,1.447961 6.225102,1.384672 6.154781,1.455770" />
+<polygon class="cut" points="6.114098,1.417262 6.181229,1.343144 6.114522,1.282727 6.047392,1.356845" />
+<polygon class="cut" points="6.005057,1.320161 6.068867,1.243166 5.999571,1.185737 5.935761,1.262732" />
+<polygon class="cut" points="5.891856,1.227944 5.952222,1.148220 5.880471,1.093890 5.820104,1.173614" />
+<polygon class="cut" points="5.774713,1.140788 5.831520,1.058489 5.757451,1.007363 5.700645,1.089662" />
+<polygon class="cut" points="5.653856,1.058861 5.706993,0.974147 5.630750,0.926324 5.577613,1.011038" />
+<polygon class="cut" points="5.529516,0.982322 5.578881,0.895355 5.500611,0.850927 5.451246,0.937894" />
+<polygon class="cut" points="5.401935,0.911318 5.447432,0.822267 5.367286,0.781320 5.321789,0.870371" />
+<polygon class="cut" points="5.271358,0.845987 5.312899,0.755023 5.231032,0.717636 5.189491,0.808599" />
+<polygon class="cut" points="5.138037,0.786454 5.175543,0.693754 5.092113,0.659998 5.054607,0.752698" />
+<polygon class="cut" points="5.002230,0.732835 5.035628,0.638576 4.950795,0.608518 4.917398,0.702776" />
+<polygon class="cut" points="4.864199,0.685232 4.893424,0.589598 4.807353,0.563295 4.778128,0.658929" />
+<polygon class="cut" points="4.724210,0.643739 4.749206,0.546913 4.662064,0.524416 4.637067,0.621242" />
+<polygon class="cut" points="4.582534,0.608434 4.603253,0.510604 4.515206,0.491957 4.494487,0.589787" />
+<polygon class="cut" points="4.439443,0.579387 4.455846,0.480741 4.367065,0.465979 4.350662,0.564625" />
+<polygon class="cut" points="4.295215,0.556653 4.307269,0.457382 4.217925,0.446533 4.205871,0.545804" />
+<polygon class="cut" points="4.150128,0.540275 4.157810,0.440571 4.068075,0.433657 4.060394,0.533362" />
+<polygon class="cut" points="4.004461,0.530287 4.007756,0.430341 3.917805,0.427376 3.914510,0.527321" />
+<polygon class="cut" points="3.858496,0.526706 3.857398,0.426712 3.767403,0.427701 3.768502,0.527695" />
+<polygon class="cut" points="3.712515,0.529540 3.707025,0.429691 3.617161,0.434632 3.622651,0.534481" />
+<polygon class="cut" points="3.566799,0.538784 3.556929,0.439272 3.467368,0.448155 3.477238,0.547667" />
+<polygon class="cut" points="3.421630,0.554419 3.407398,0.455437 3.318314,0.468245 3.332546,0.567228" />
+<polygon class="cut" points="3.277287,0.576416 3.258722,0.478154 3.170287,0.494863 3.188852,0.593125" />
+<polygon class="cut" points="3.134050,0.604731 3.111187,0.507380 3.023571,0.527957 3.046434,0.625308" />
+<polygon class="cut" points="2.992196,0.639311 2.965078,0.543058 2.878450,0.567464 2.905568,0.663717" />
+<polygon class="cut" points="2.851996,0.680088 2.820677,0.585119 2.735205,0.613306 2.766524,0.708275" />
+<polygon class="cut" points="2.713724,0.726984 2.678263,0.633482 2.594112,0.665397 2.629572,0.758898" />
+<polygon class="cut" points="2.577644,0.779908 2.538111,0.688054 2.455443,0.723634 2.494976,0.815488" />
+<polygon class="cut" points="2.444021,0.838758 2.400491,0.748730 2.319465,0.787906 2.362995,0.877935" />
+<polygon class="cut" points="2.313111,0.903421 2.265669,0.815391 2.186442,0.858089 2.233885,0.946119" />
+<polygon class="cut" points="2.185169,0.973772 2.133906,0.887911 2.056631,0.934047 2.107894,1.019908" />
+<polygon class="cut" points="2.060439,1.049674 2.005454,0.966148 1.930281,1.015634 1.985265,1.099160" />
+<polygon class="cut" points="1.939164,1.130982 1.880564,1.049951 1.807636,1.102692 1.866237,1.183722" />
+<polygon class="cut" points="1.821578,1.217538 1.759474,1.139159 1.688934,1.195052 1.751037,1.273431" />
+<polygon class="cut" points="1.707907,1.309175 1.642420,1.233600 1.574403,1.292538 1.639889,1.368113" />
+<polygon class="cut" points="1.598370,1.405717 1.529628,1.333092 1.464265,1.394960 1.533007,1.467586" />
+<polygon class="cut" points="1.493180,1.506978 1.421314,1.437442 1.358732,1.502121 1.430598,1.571657" />
+<polygon class="cut" points="1.392539,1.612760 1.317688,1.546448 1.258007,1.613814 1.332858,1.680126" />
+<polygon class="cut" points="1.296642,1.722862 1.218951,1.659901 1.162286,1.729824 1.239978,1.792784" />
+<polygon class="cut" points="1.205674,1.837069 1.125291,1.777582 1.071753,1.849926 1.152135,1.909413" />
+<polygon class="cut" points="1.119809,1.955162 1.036892,1.899263 0.986583,1.973888 1.069500,2.029787" />
+<polygon class="cut" points="1.039215,2.076912 0.953922,2.024709 0.906939,2.101472 0.992232,2.153675" />
+<polygon class="cut" points="0.964046,2.202085 0.876543,2.153679 0.832977,2.232432 0.920481,2.280838" />
+<polygon class="cut" points="0.894448,2.330439 0.804903,2.285923 0.764839,2.366513 0.854384,2.411029" />
+<polygon class="cut" points="0.830555,2.461725 0.739141,2.421186 0.702655,2.503458 0.794069,2.543998" />
+<polygon class="cut" points="0.772490,2.595692 0.679384,2.559207 0.646547,2.643002 0.739653,2.679488" />
+<polygon class="cut" points="0.720366,2.732080 0.625747,2.699719 0.596622,2.784877 0.691242,2.817237" />
+<polygon class="cut" points="0.674283,2.870626 0.578334,2.842452 0.552978,2.928807 0.648927,2.956980" />
+<polygon class="cut" points="0.634330,3.011062 0.537235,2.987130 0.515697,3.074515 0.612791,3.098446" />
+<polygon class="cut" points="0.600583,3.153117 0.502532,3.133473 0.484852,3.221720 0.582904,3.241364" />
+<polygon class="cut" points="0.573109,3.296518 0.474290,3.281200 0.460504,3.370138 0.559323,3.385456" />
+<polygon class="cut" points="0.551961,3.440987 0.452564,3.430024 0.442697,3.519482 0.542095,3.530444" />
+<polygon class="cut" points="0.537178,3.586245 0.437395,3.579659 0.431468,3.669464 0.531251,3.676050" />
+<polygon class="cut" points="0.528790,3.732013 0.428815,3.729816 0.426837,3.819795 0.526813,3.821991" />
+<polygon class="cut" points="0.526813,3.878009 0.426837,3.880205 0.428815,3.970184 0.528790,3.967987" />
+<polygon class="cut" points="0.531251,4.023950 0.431468,4.030536 0.437395,4.120341 0.537178,4.113755" />
+<polygon class="cut" points="0.542095,4.169556 0.442697,4.180518 0.452564,4.269976 0.551961,4.259013" />
+<polygon class="cut" points="0.559323,4.314544 0.460504,4.329862 0.474290,4.418800 0.573109,4.403482" />
+<polygon class="cut" points="0.582904,4.458636 0.484852,4.478280 0.502532,4.566527 0.600583,4.546883" />
+<polygon class="cut" points="0.612791,4.601554 0.515697,4.625485 0.537235,4.712870 0.634330,4.688938" />
+<polygon class="cut" points="0.648927,4.743020 0.552978,4.771193 0.578334,4.857548 0.674283,4.829374" />
+<polygon class="cut" points="0.691242,4.882763 0.596622,4.915123 0.625747,5.000281 0.720366,4.967920" />
+<polygon class="cut" points="0.739653,5.020512 0.646547,5.056998 0.679384,5.140793 0.772490,5.104308" />
+<polygon class="cut" points="0.794069,5.156002 0.702655,5.196542 0.739141,5.278814 0.830555,5.238275" />
+<polygon class="cut" points="0.854384,5.288971 0.764839,5.333487 0.804903,5.414077 0.894448,5.369561" />
+<polygon class="cut" points="0.920481,5.419162 0.832977,5.467568 0.876543,5.546321 0.964046,5.497915" />
+<polygon class="cut" points="0.992232,5.546325 0.906939,5.598528 0.953922,5.675291 1.039215,5.623088" />
+<polygon class="cut" points="1.069500,5.670213 0.986583,5.726112 1.036892,5.800737 1.119809,5.744838" />
+<polygon class="cut" points="1.152135,5.790587 1.071753,5.850074 1.125291,5.922418 1.205674,5.862931" />
+<polygon class="cut" points="1.239978,5.907216 1.162286,5.970176 1.218951,6.040099 1.296642,5.977138" />
+<polygon class="cut" points="1.332858,6.019874 1.258007,6.086186 1.317688,6.153552 1.392539,6.087240" />
+<polygon class="cut" points="1.430598,6.128343 1.358732,6.197879 1.421314,6.262558 1.493180,6.193022" />
+<polygon class="cut" points="1.533007,6.232414 1.464265,6.305040 1.529628,6.366908 1.598370,6.294283" />
+<polygon class="cut" points="1.639889,6.331887 1.574403,6.407462 1.642420,6.466400 1.707907,6.390825" />
+<polygon class="cut" points="1.751037,6.426569 1.688934,6.504948 1.759474,6.560841 1.821578,6.482462" />
+<polygon class="cut" points="1.866237,6.516278 1.807636,6.597308 1.880564,6.650049 1.939164,6.569018" />
+<polygon class="cut" points="1.985265,6.600840 1.930281,6.684366 2.005454,6.733852 2.060439,6.650326" />
+<polygon class="cut" points="2.107894,6.680092 2.056631,6.765953 2.133906,6.812089 2.185169,6.726228" />
+<polygon class="cut" points="2.233885,6.753881 2.186442,6.841911 2.265669,6.884609 2.313111,6.796579" />
+<polygon class="cut" points="2.362995,6.822065 2.319465,6.912094 2.400491,6.951270 2.444021,6.861242" />
+<polygon class="cut" points="2.494976,6.884512 2.455443,6.976366 2.538111,7.011946 2.577644,6.920092" />
+<polygon class="cut" points="2.629572,6.941102 2.594112,7.034603 2.678263,7.066518 2.713724,6.973016" />
+<polygon class="cut" points="2.766524,6.991725 2.735205,7.086694 2.820677,7.114881 2.851996,7.019912" />
+<polygon class="cut" points="2.905568,7.036283 2.878450,7.132536 2.965078,7.156942 2.992196,7.060689" />
+<polygon class="cut" points="3.046434,7.074692 3.023571,7.172043 3.111187,7.192620 3.134050,7.095269" />
+<polygon class="cut" points="3.188852,7.106875 3.170287,7.205137 3.258722,7.221846 3.277287,7.123584" />
+<polygon class="cut" points="3.332546,7.132772 3.318314,7.231755 3.407398,7.244563 3.421630,7.145581" />
+<polygon class="cut" points="3.477238,7.152333 3.467368,7.251845 3.556929,7.260728 3.566799,7.161216" />
+<polygon class="cut" points="3.622651,7.165519 3.617161,7.265368 3.707025,7.270309 3.712515,7.170460" />
+<polygon class="cut" points="3.768502,7.172305 3.767403,7.272299 3.857398,7.273288 3.858496,7.173294" />
+<polygon class="cut" points="3.914510,7.172679 3.917805,7.272624 4.007756,7.269659 4.004461,7.169713" />
+<polygon class="cut" points="4.060394,7.166638 4.068075,7.266343 4.157810,7.259429 4.150128,7.159725" />
+<polygon class="cut" points="4.205871,7.154196 4.217925,7.253467 4.307269,7.242618 4.295215,7.143347" />
+<polygon class="cut" points="4.350662,7.135375 4.367065,7.234021 4.455846,7.219259 4.439443,7.120613" />
+<polygon class="cut" points="4.494487,7.110213 4.515206,7.208043 4.603253,7.189396 4.582534,7.091566" />
+<polygon class="cut" points="4.637067,7.078758 4.662064,7.175584 4.749206,7.153087 4.724210,7.056261" />
+<polygon class="cut" points="4.778128,7.041071 4.807353,7.136705 4.893424,7.110402 4.864199,7.014768" />
+<polygon class="cut" points="4.917398,6.997224 4.950795,7.091482 5.035628,7.061424 5.002230,6.967165" />
+<polygon class="cut" points="5.054607,6.947302 5.092113,7.040002 5.175543,7.006246 5.138037,6.913546" />
+<polygon class="cut" points="5.189491,6.891401 5.231032,6.982364 5.312899,6.944977 5.271358,6.854013" />
+<polygon class="cut" points="5.321789,6.829629 5.367286,6.918680 5.447432,6.877733 5.401935,6.788682" />
+<polygon class="cut" points="5.451246,6.762106 5.500611,6.849073 5.578881,6.804645 5.529516,6.717678" />
+<polygon class="cut" points="5.577613,6.688962 5.630750,6.773676 5.706993,6.725853 5.653856,6.641139" />
+<polygon class="cut" points="5.700645,6.610338 5.757451,6.692637 5.831520,6.641511 5.774713,6.559212" />
+<polygon class="cut" points="5.820104,6.526386 5.880471,6.606110 5.952222,6.551780 5.891856,6.472056" />
+<polygon class="cut" points="5.935761,6.437268 5.999571,6.514263 6.068867,6.456834 6.005057,6.379839" />
+<polygon class="cut" points="6.047392,6.343155 6.114522,6.417273 6.181229,6.356856 6.114098,6.282738" />
+<polygon class="cut" points="6.154781,6.244230 6.225102,6.315328 6.289090,6.252039 6.218769,6.180941" />
+<polygon class="cut" points="6.257721,6.140684 6.331098,6.208624 6.392244,6.142586 6.318868,6.074645" />
+<polygon class="cut" points="6.356014,6.032716 6.432304,6.097368 6.490491,6.028707 6.414201,5.964055" />
+<polygon class="cut" points="6.449469,5.920534 6.528525,5.981773 6.583640,5.910623 6.504584,5.849384" />
+<polygon class="cut" points="6.537907,5.804356 6.619577,5.862063 6.671513,5.788561 6.589844,5.730854" />
+<polygon class="cut" points="6.621157,5.684406 6.705282,5.738470 6.753940,5.662757 6.669814,5.608693" />
+<polygon class="cut" points="6.699057,5.560914 6.785476,5.611231 6.830761,5.533454 6.744342,5.483138" />
+<polygon class="cut" points="6.771458,5.434121 6.860003,5.480593 6.901829,5.400902 6.813283,5.354430" />
+<polygon class="cut" points="6.838219,5.304269 6.928721,5.346807 6.967005,5.265356 6.876504,5.222818" />
+<polygon class="cut" points="6.899213,5.171610 6.991496,5.210132 7.026165,5.127078 6.933883,5.088556" />
+<polygon class="cut" points="6.954321,5.036400 7.048206,5.070832 7.079195,4.986335 6.985309,4.951903" />
+<polygon class="cut" points="7.003437,4.898900 7.098744,4.929175 7.125991,4.843398 7.030683,4.813124" />
+<polygon class="cut" points="7.046465,4.759376 7.143010,4.785435 7.166463,4.698544 7.069918,4.672485" />
+<polygon class="cut" points="7.083324,4.618096 7.180920,4.639889 7.200534,4.552052 7.102937,4.530259" />
+<polygon class="cut" points="7.113941,4.475333 7.212401,4.492818 7.228137,4.404205 7.129678,4.386720" />
+<polygon class="cut" points="7.138258,4.331364 7.237391,4.344507 7.249220,4.255288 7.150087,4.242145" />
+<polygon class="cut" points="7.156228,4.186465 7.255842,4.195241 7.263741,4.105589 7.164127,4.096812" />
+<polygon class="cut" points="7.167816,4.040917 7.267720,4.045309 7.271673,3.955396 7.171769,3.951004" />
+<circle class="cut" cx="3.0517" cy="5.0260" r="0.0580" />
+<circle class="cut" cx="3.2611" cy="4.5950" r="0.0580" />
+<circle class="cut" cx="2.6533" cy="5.1611" r="0.0580" />
+<circle class="cut" cx="2.9812" cy="4.6566" r="0.0580" />
+<circle class="cut" cx="2.5971" cy="4.9347" r="0.0580" />
+<circle class="cut" cx="2.4327" cy="4.9188" r="0.0580" />
+<circle class="cut" cx="2.6808" cy="4.6582" r="0.0580" />
+<circle class="cut" cx="2.2660" cy="4.8866" r="0.0580" />
+<circle class="cut" cx="2.7005" cy="4.4644" r="0.0580" />
+<circle class="cut" cx="2.5190" cy="4.3486" r="0.0580" />
+<circle class="cut" cx="1.9082" cy="4.3728" r="0.0500" />
+<circle class="cut" cx="2.5853" cy="4.1655" r="0.0580" />
+<circle class="cut" cx="1.8797" cy="4.2523" r="0.0500" />
+<circle class="cut" cx="1.9777" cy="4.1297" r="0.0580" />
+<circle class="cut" cx="2.9129" cy="4.0038" r="0.0580" />
+<circle class="cut" cx="1.8458" cy="4.0151" r="0.0580" />
+<circle class="cut" cx="2.6645" cy="3.8608" r="0.0580" />
+<circle class="cut" cx="2.9036" cy="3.7706" r="0.0580" />
+<circle class="cut" cx="1.7789" cy="3.3573" r="0.0500" />
+<circle class="cut" cx="2.4755" cy="3.4880" r="0.0580" />
+<circle class="cut" cx="1.8132" cy="3.2307" r="0.0500" />
+<circle class="cut" cx="1.9603" cy="3.1623" r="0.0580" />
+<circle class="cut" cx="2.5304" cy="3.3218" r="0.0580" />
+<circle class="cut" cx="1.6921" cy="2.8828" r="0.0580" />
+<circle class="cut" cx="2.4106" cy="3.0288" r="0.0580" />
+<circle class="cut" cx="1.9994" cy="2.5759" r="0.0580" />
+<circle class="cut" cx="3.0538" cy="3.3323" r="0.0580" />
+<circle class="cut" cx="2.1695" cy="2.5431" r="0.0580" />
+<circle class="cut" cx="2.3363" cy="2.5261" r="0.0580" />
+<circle class="cut" cx="2.9666" cy="3.0593" r="0.0580" />
+<circle class="cut" cx="2.6543" cy="2.7025" r="0.0580" />
+<circle class="cut" cx="2.6550" cy="2.5374" r="0.0580" />
+<circle class="cut" cx="2.9373" cy="2.7604" r="0.0580" />
+<circle class="cut" cx="2.6717" cy="2.3684" r="0.0580" />
+<circle class="cut" cx="2.9703" cy="2.4455" r="0.0580" />
+<circle class="cut" cx="3.2307" cy="2.5707" r="0.0580" />
+<circle class="cut" cx="3.1502" cy="1.9647" r="0.0500" />
+<circle class="cut" cx="3.4192" cy="2.6198" r="0.0580" />
+<circle class="cut" cx="3.2676" cy="1.9252" r="0.0500" />
+<circle class="cut" cx="3.3988" cy="2.0115" r="0.0580" />
+<circle class="cut" cx="3.6104" cy="2.9310" r="0.0580" />
+<circle class="cut" cx="3.5249" cy="2.1049" r="0.0580" />
+<circle class="cut" cx="3.7299" cy="2.6706" r="0.0580" />
+<circle class="cut" cx="3.8418" cy="2.9004" r="0.0580" />
+<circle class="cut" cx="4.0281" cy="1.6103" r="0.0580" />
+<circle class="cut" cx="4.1977" cy="1.5110" r="0.0500" />
+<circle class="cut" cx="4.0212" cy="2.6769" r="0.0580" />
+<circle class="cut" cx="4.3410" cy="1.5368" r="0.0500" />
+<circle class="cut" cx="4.4366" cy="1.6811" r="0.0580" />
+<circle class="cut" cx="4.2091" cy="2.5970" r="0.0580" />
+<circle class="cut" cx="4.5241" cy="1.8307" r="0.0580" />
+<circle class="cut" cx="4.6987" cy="1.7697" r="0.0580" />
+<circle class="cut" cx="4.4767" cy="2.4441" r="0.0580" />
+<circle class="cut" cx="4.7091" cy="2.0318" r="0.0580" />
+<circle class="cut" cx="4.8837" cy="1.9889" r="0.0580" />
+<circle class="cut" cx="4.4334" cy="2.8179" r="0.0580" />
+<circle class="cut" cx="5.2070" cy="1.7710" r="0.0580" />
+<circle class="cut" cx="5.4147" cy="1.7728" r="0.0500" />
+<circle class="cut" cx="4.8823" cy="2.5536" r="0.0580" />
+<circle class="cut" cx="5.5396" cy="1.8731" r="0.0500" />
+<circle class="cut" cx="5.5659" cy="2.0557" r="0.0580" />
+<circle class="cut" cx="4.9423" cy="2.7654" r="0.0580" />
+<circle class="cut" cx="5.5818" cy="2.2398" r="0.0580" />
+<circle class="cut" cx="5.7734" cy="2.2802" r="0.0580" />
+<circle class="cut" cx="5.2673" cy="2.7812" r="0.0580" />
+<circle class="cut" cx="5.6668" cy="2.5280" r="0.0580" />
+<circle class="cut" cx="5.8482" cy="2.5854" r="0.0580" />
+<circle class="cut" cx="5.1738" cy="3.0646" r="0.0580" />
+<circle class="cut" cx="6.1358" cy="2.6099" r="0.0580" />
+<circle class="cut" cx="6.3175" cy="2.7092" r="0.0580" />
+<circle class="cut" cx="4.9224" cy="3.3447" r="0.0580" />
+<circle class="cut" cx="6.1587" cy="2.9372" r="0.0580" />
+<circle class="cut" cx="6.3248" cy="3.0510" r="0.0580" />
+<circle class="cut" cx="5.2092" cy="3.4342" r="0.0580" />
+<circle class="cut" cx="6.4851" cy="3.1820" r="0.0580" />
+<circle class="cut" cx="6.6383" cy="3.3298" r="0.0580" />
+<circle class="cut" cx="4.8947" cy="3.6301" r="0.0580" />
+<circle class="cut" cx="6.4295" cy="3.5194" r="0.0580" />
+<circle class="cut" cx="6.5630" cy="3.6776" r="0.0580" />
+<circle class="cut" cx="5.2696" cy="3.7783" r="0.0580" />
+<circle class="cut" cx="6.6864" cy="3.8510" r="0.0580" />
+<circle class="cut" cx="5.6174" cy="4.0149" r="0.0580" />
+<circle class="cut" cx="5.8099" cy="4.3002" r="0.0580" />
+<circle class="cut" cx="6.4421" cy="4.6693" r="0.0580" />
+<circle class="cut" cx="5.1996" cy="4.2960" r="0.0580" />
+<circle class="cut" cx="6.2790" cy="4.7790" r="0.0580" />
+<circle class="cut" cx="6.0079" cy="4.8172" r="0.0580" />
+<circle class="cut" cx="4.8297" cy="4.2742" r="0.0580" />
+<circle class="cut" cx="6.0453" cy="5.0094" r="0.0580" />
+<circle class="cut" cx="5.0501" cy="4.6117" r="0.0580" />
+<circle class="cut" cx="5.0307" cy="4.8376" r="0.0580" />
+<circle class="cut" cx="5.7793" cy="5.5938" r="0.0580" />
+<circle class="cut" cx="5.5906" cy="5.6203" r="0.0580" />
+<circle class="cut" cx="4.6830" cy="4.6935" r="0.0580" />
+<circle class="cut" cx="5.4061" cy="5.6306" r="0.0580" />
+<circle class="cut" cx="5.0947" cy="5.4295" r="0.0580" />
+<circle class="cut" cx="4.8145" cy="5.1977" r="0.0580" />
+<circle class="cut" cx="5.1154" cy="5.7066" r="0.0580" />
+<circle class="cut" cx="4.4521" cy="4.8712" r="0.0580" />
+<circle class="cut" cx="4.3557" cy="5.0513" r="0.0580" />
+<circle class="cut" cx="4.6578" cy="6.0725" r="0.0580" />
+<circle class="cut" cx="4.4930" cy="6.0028" r="0.0580" />
+<circle class="cut" cx="4.1457" cy="4.7525" r="0.0580" />
+<circle class="cut" cx="4.3399" cy="5.9218" r="0.0580" />
+<circle class="cut" cx="4.1751" cy="5.5951" r="0.0580" />
+<circle class="cut" cx="4.0524" cy="5.2569" r="0.0580" />
+<circle class="cut" cx="4.0767" cy="5.8481" r="0.0580" />
+<circle class="cut" cx="3.8973" cy="5.0346" r="0.0580" />
+<circle class="cut" cx="3.7998" cy="4.7984" r="0.0580" />
+<circle class="cut" cx="3.5305" cy="5.2350" r="0.0580" />
+<circle class="cut" cx="3.5700" cy="4.7575" r="0.0580" />
+<circle class="cut" cx="3.3627" cy="5.1852" r="0.0580" />
+<circle class="cut" cx="3.2077" cy="5.5048" r="0.0580" />
+</g>
+<g id="annotation">
+<circle class="guide" cx="3.8500" cy="3.8500" r="0.9497" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.0676" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.1855" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.3034" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.4214" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.5393" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.6572" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.7751" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="1.8930" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.0110" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.1289" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.2468" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.3647" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.4827" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.6006" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.7185" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.8364" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="2.9543" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="3.0723" />
+<circle class="guide" cx="3.8500" cy="3.8500" r="3.1902" />
+<text class="label" x="3.1472" y="4.8854">G4</text>
+<text class="label" x="3.3665" y="4.4617">C4</text>
+<text class="label" x="2.7679" y="5.0355">C5</text>
+<text class="label" x="3.1058" y="4.5410">E4</text>
+<text class="label" x="2.7256" y="4.8234">B4</text>
+<text class="label" x="2.5685" y="4.8165">C5</text>
+<text class="label" x="2.8206" y="4.5616">G4</text>
+<text class="label" x="2.4082" y="4.7935">D5</text>
+<text class="label" x="2.8504" y="4.3843">F4</text>
+<text class="label" x="2.6782" y="4.2890">G4</text>
+<text class="label" x="2.0723" y="4.3286">E5</text>
+<text class="label" x="2.7503" y="4.1243">F4</text>
+<text class="label" x="2.0462" y="4.2183">E5</text>
+<text class="label" x="2.1459" y="4.1046">D5</text>
+<text class="label" x="3.0806" y="3.9763">C4</text>
+<text class="label" x="2.0152" y="4.0011">E5</text>
+<text class="label" x="2.8345" y="3.8593">E4</text>
+<text class="label" x="3.0731" y="3.7848">C4</text>
+<text class="label" x="1.9443" y="3.3967">F5</text>
+<text class="label" x="2.6399" y="3.5313">G4</text>
+<text class="label" x="1.9758" y="3.2802">F5</text>
+<text class="label" x="2.1200" y="3.2205">E5</text>
+<text class="label" x="2.6883" y="3.3850">G4</text>
+<text class="label" x="1.8472" y="2.9523">A5</text>
+<text class="label" x="2.5582" y="3.1130">B4</text>
+<text class="label" x="2.1394" y="2.6723">G5</text>
+<text class="label" x="3.1963" y="3.4250">C4</text>
+<text class="label" x="2.3037" y="2.6474">F5</text>
+<text class="label" x="2.4643" y="2.6380">E5</text>
+<text class="label" x="3.0933" y="3.1727">E4</text>
+<text class="label" x="2.7770" y="2.8202">B4</text>
+<text class="label" x="2.7694" y="2.6631">C5</text>
+<text class="label" x="3.0465" y="2.8907">G4</text>
+<text class="label" x="2.7775" y="2.5014">D5</text>
+<text class="label" x="3.0606" y="2.5896">B4</text>
+<text class="label" x="3.3047" y="2.7237">G4</text>
+<text class="label" x="3.2094" y="2.1241">E5</text>
+<text class="label" x="3.4754" y="2.7803">F4</text>
+<text class="label" x="3.3168" y="2.0879">E5</text>
+<text class="label" x="3.4393" y="2.1766">D5</text>
+<text class="label" x="3.6533" y="3.0955">C4</text>
+<text class="label" x="3.5561" y="2.2720">C5</text>
+<text class="label" x="3.7471" y="2.8397">E4</text>
+<text class="label" x="3.8432" y="3.0703">C4</text>
+<text class="label" x="4.0146" y="1.7797">G5</text>
+<text class="label" x="4.1727" y="1.6791">A5</text>
+<text class="label" x="3.9966" y="2.8451">E4</text>
+<text class="label" x="4.3057" y="1.7031">A5</text>
+<text class="label" x="4.3922" y="1.8452">G5</text>
+<text class="label" x="4.1623" y="2.7604">F4</text>
+<text class="label" x="4.4703" y="1.9919">F5</text>
+<text class="label" x="4.6345" y="1.9271">G5</text>
+<text class="label" x="4.4075" y="2.5994">A4</text>
+<text class="label" x="4.6365" y="2.1855">E5</text>
+<text class="label" x="4.8011" y="2.1375">F5</text>
+<text class="label" x="4.3497" y="2.9659">E4</text>
+<text class="label" x="5.1140" y="1.9134">B5</text>
+<text class="label" x="5.3124" y="1.9086">C6</text>
+<text class="label" x="4.7764" y="2.6866">B4</text>
+<text class="label" x="5.4291" y="2.0023">C6</text>
+<text class="label" x="5.4484" y="2.1786">B5</text>
+<text class="label" x="4.8217" y="2.8852">A4</text>
+<text class="label" x="5.4573" y="2.3555">A5</text>
+<text class="label" x="5.6417" y="2.3877">B5</text>
+<text class="label" x="5.1315" y="2.8835">C5</text>
+<text class="label" x="5.5293" y="2.6281">G5</text>
+<text class="label" x="5.7046" y="2.6763">A5</text>
+<text class="label" x="5.0276" y="3.1514">A4</text>
+<text class="label" x="5.9864" y="2.6910">C6</text>
+<text class="label" x="6.1632" y="2.7805">D6</text>
+<text class="label" x="4.7687" y="3.4172">E4</text>
+<text class="label" x="6.0006" y="2.9997">B5</text>
+<text class="label" x="6.1630" y="3.1033">C6</text>
+<text class="label" x="5.0466" y="3.4840">G4</text>
+<text class="label" x="6.3204" y="3.2238">D6</text>
+<text class="label" x="6.4712" y="3.3609">E6</text>
+<text class="label" x="4.7284" y="3.6652">D4</text>
+<text class="label" x="6.2609" y="3.5410">C6</text>
+<text class="label" x="6.3934" y="3.6884">D6</text>
+<text class="label" x="5.0998" y="3.7869">G4</text>
+<text class="label" x="6.5164" y="3.8509">E6</text>
+<text class="label" x="5.4482" y="3.9991">C5</text>
+<text class="label" x="5.6442" y="4.2622">E5</text>
+<text class="label" x="6.2800" y="4.6180">D6</text>
+<text class="label" x="5.0382" y="4.2426">G4</text>
+<text class="label" x="6.1202" y="4.7183">C6</text>
+<text class="label" x="5.8528" y="4.7477">A5</text>
+<text class="label" x="4.6737" y="4.2066">D4</text>
+<text class="label" x="5.8950" y="4.9300">B5</text>
+<text class="label" x="4.9065" y="4.5206">G4</text>
+<text class="label" x="4.9003" y="4.7285">A4</text>
+<text class="label" x="5.6532" y="5.4798">C6</text>
+<text class="label" x="5.4714" y="5.4991">B5</text>
+<text class="label" x="4.5636" y="4.5726">E4</text>
+<text class="label" x="5.2942" y="5.5026">A5</text>
+<text class="label" x="4.9894" y="5.2960">E5</text>
+<text class="label" x="4.7155" y="5.0594">B4</text>
+<text class="label" x="5.0196" y="5.5661">G5</text>
+<text class="label" x="4.3658" y="4.7248">E4</text>
+<text class="label" x="4.2898" y="4.8946">F4</text>
+<text class="label" x="4.5997" y="5.9127">A5</text>
+<text class="label" x="4.4443" y="5.8399">G5</text>
+<text class="label" x="4.0928" y="4.5909">C4</text>
+<text class="label" x="4.3008" y="5.7563">F5</text>
+<text class="label" x="4.1439" y="5.4280">C5</text>
+<text class="label" x="4.0282" y="5.0886">G4</text>
+<text class="label" x="4.0576" y="5.6792">E5</text>
+<text class="label" x="3.8905" y="4.8647">E4</text>
+<text class="label" x="3.8088" y="4.6286">C4</text>
+<text class="label" x="3.5687" y="5.0693">G4</text>
+<text class="label" x="3.6201" y="4.5950">C4</text>
+<text class="label" x="3.4210" y="5.0255">G4</text>
+<text class="label" x="3.2692" y="5.3464">C5</text>
+</g>
+</svg>

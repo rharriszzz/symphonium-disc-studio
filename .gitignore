@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+output/*
+!output/.gitkeep
+reference_material/*
+!reference_material/.gitkeep
+
+web/library/
+arrangements/sprites/
+docs/data/handpan/
+docs/data/factory_discs/
+audio/handpan/
+.env*

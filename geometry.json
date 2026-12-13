@@ -1,0 +1,86 @@
+{
+  "model": "Mr. Christmas Animated Holiday Symphonium 140-24021",
+  "status": "working reverse-engineered geometry; verify before manufacturing",
+  "units": "inch",
+  "orientation": {
+    "cad_view": "top_printed_face",
+    "angle_zero_axis": "+x",
+    "positive_angle": "counterclockwise",
+    "physical_rotation_top_view": "counterclockwise",
+    "chronological_event_direction_top_view": "clockwise",
+    "source": "The printed face rotates counterclockwise. Later openings lie clockwise along the disc.",
+    "start_angle_status": "arbitrary user-selectable layout phase, not mechanically measured; exporter and CLI default is 230 degrees"
+  },
+  "disc": {
+    "diameter": 7.0,
+    "thickness": 0.02,
+    "center_hole_diameter": 0.2,
+    "center_hole_source": "rounded prototype nominal from approximately 0.198-inch clear-edge scan fits; consistent with the less certain 0.1995-inch plastic-hole caliper reading; see docs/REFERENCE_CHECK.md",
+    "center_hole_measured_diameter": 0.1995,
+    "center_hole_measurement_status": "latest user reading; lower confidence positioning the inside jaws in the small plastic opening than using the outside jaws on the metal post; independently consistent with clear-edge scan fits",
+    "center_post_diameter": 0.1925,
+    "center_post_source": "corrected user measurement; user trusts the dimension of the metal post; supersedes the earlier 0.2085-inch value",
+    "center_post_fit_status": "0.200-inch prototype hole gives 0.0075-inch diametral clearance over the trusted 0.1925-inch metal post; finished-hole tolerance and physical fit still need checking"
+  },
+  "drive_ring": {
+    "hole_count": 143,
+    "hole_shape": "rectangle",
+    "radial_size": 0.1,
+    "tangential_size": 0.09,
+    "hole_size_status": "prototype nominals rounded from opposite-quadrant scan edge estimates: 0.09909 inch radial and 0.08808 inch tangential; approximately 1-2 pixel boundary uncertainty; consistent with earlier 0.09 to 0.10 inch caliper readings",
+    "hole_size_source": "Measured on a 600 dpi scan calibrated to a seven-inch disc.",
+    "center_radius": 3.373,
+    "orientation": "radial_tangential",
+    "orientation_source": "Radial and tangential axes checked against a 600 dpi scan.",
+    "angular_pitch_degrees": 2.5174825174825175
+  },
+  "note_system": {
+    "track_count": 20,
+    "pitch_map_status": "Tracks 1–19 checked against the reference recording. Track 20 measured near A6 in three recordings.",
+    "pitch_map_source": "Pitch measurements from four recordings. See docs/RELEASE_TIMING.md.",
+    "single_attack_reference_tracks": [
+      18,
+      19
+    ],
+    "unplayed_reference_tracks": [
+      20
+    ],
+    "note_hole_diameter": 0.116,
+    "inner_track_center_radius": 0.94968,
+    "track_pitch": 0.117921,
+    "notes_inner_to_outer": [
+      "C4",
+      "D4",
+      "E4",
+      "F4",
+      "G4",
+      "A4",
+      "B4",
+      "C5",
+      "D5",
+      "E5",
+      "F5",
+      "G5",
+      "A5",
+      "B5",
+      "C6",
+      "D6",
+      "E6",
+      "F6",
+      "G6",
+      "A6"
+    ],
+    "measured_fundamentals_hz": {
+      "A6": 1793.25
+    }
+  },
+  "timing": {
+    "measured_revolution_seconds": 28.126,
+    "source": "Measured from the reference disc. Prototype value.",
+    "release": {
+      "model": "trailing_edge",
+      "effective_travel_mm": 2.2,
+      "status": "Rounded five-disc estimate for nominal 0.116 inch holes. Variable diameter response unverified. See docs/RELEASE_TIMING.md."
+    }
+  }
+}

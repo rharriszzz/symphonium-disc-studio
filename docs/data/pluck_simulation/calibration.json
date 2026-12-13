@@ -1,0 +1,83 @@
+{
+  "training_notes": [
+    "C4",
+    "D4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5",
+    "A5",
+    "D6"
+  ],
+  "damping": [
+    {
+      "rule": "local decay",
+      "loo_log_errors": {
+        "constant decay": 0.23056609747741375,
+        "constant Q": 0.6523107892341258,
+        "local decay": 0.15262155876525688
+      },
+      "training_notes": [
+        "C4",
+        "D4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "D5",
+        "E5",
+        "F5",
+        "G5",
+        "A5"
+      ]
+    },
+    {
+      "rule": "constant Q",
+      "loo_log_errors": {
+        "constant decay": 0.44055590012488466,
+        "constant Q": 0.41002206632436033,
+        "local decay": 0.5241753938416381
+      },
+      "training_notes": [
+        "D4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "E5",
+        "F5",
+        "G5",
+        "A5",
+        "D6"
+      ]
+    }
+  ],
+  "fit": {
+    "release_ms": 0.8,
+    "low_pickup_q": 0.55,
+    "upper_pickup_q": 16,
+    "low_log_rise_error": 0.24270988703948193,
+    "upper_log_rise_error": 0.23150763725173135,
+    "upper_gain_db": 36.01349097352985,
+    "level_scatter_db": 5.258234966733191,
+    "score": 0.5201745883510357
+  },
+  "predicted": {
+    "fundamental_frequency_hz": 321.44954152043175,
+    "fundamental_rise_ms": 7.355894786893448,
+    "fundamental_loss_db_s": 23.73487549689569,
+    "fundamental_half_ms": 253.66048008413043,
+    "bright_frequency_hz": 3783.715634010663,
+    "bright_rise_ms": 2.1926021497296233,
+    "bright_loss_db_s": 369.807954014985,
+    "bright_half_ms": 16.28034185829238,
+    "bright_level_db": -12.365986774346831
+  }
+}

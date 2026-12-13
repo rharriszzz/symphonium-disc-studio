@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123e40">
+<title>Symphonium · Listening room</title>
+<link rel="stylesheet" href="room.css">
+<link rel="icon" href="note.svg">
+<script defer src="catalog.js"></script>
+<script defer src="discs.js"></script>
+<script defer src="drawing.js"></script>
+<script defer src="playback.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="note.svg" width="46" height="46" alt="">
+  <h1>Symphonium</h1><span>Listening room</span>
+  <button id="browse">Browse pieces</button>
+  <p class="instrument">Holiday Symphonium<br>
+    Made by <a href="https://mrchristmas.com/pages/about-us" target="_blank" rel="noopener noreferrer">Mr. Christmas</a></p>
+</div></header>
+<p class="wrap credits">These arrangements were created by ChatGPT under the direction of this site’s owner.</p>
+<nav class="wrap access" aria-label="Collection"><!-- account --></nav>
+<main class="wrap">
+<section id="library" aria-label="Collection">
+<div class="row"><h2>Collection</h2><span id="count"></span></div>
+<input type="search" id="search" aria-label="Find a composer, piece or version" placeholder="Find a composer, piece or version">
+<div class="row filters">
+<button id="all" aria-pressed="true">All</button><button id="picks" aria-pressed="false">★ Picks</button>
+<label class="choose"><select id="group" aria-label="Filter by collection"><option value="">Collections</option></select></label>
+</div>
+<button id="queue">Play all</button>
+<nav id="list" aria-label="Pieces"></nav>
+</section>
+<article id="player">
+<div class="console">
+<div class="now-playing">
+<div class="selection"><div id="by"></div><h2 id="heading"></h2><div id="sources" class="sources"></div></div>
+<button id="enlarge" hidden aria-haspopup="dialog" aria-label="Enlarge disc">
+<span id="smallDisc"></span><span class="zoom-label">Enlarge disc</span>
+</button>
+</div>
+<div id="overlap" hidden></div>
+<div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" step=".001" value="0" aria-label="Position"><span id="end"></span></div>
+<div class="row controls">
+<button id="play">Play</button>
+<button id="restart">Restart</button>
+<button id="join">Hear the join</button>
+<button id="repeat" aria-pressed="false">Repeat</button>
+<button id="compare">Piano</button>
+</div>
+<div id="status" role="status"></div>
+<details id="audioDiagnostics"><summary>Audio diagnostics</summary></details>
+</div>
+<div class="notes">
+<div class="row"><h3 id="versionLabel">Version</h3><span id="kind"></span></div>
+<div class="choose"><select id="versions" aria-labelledby="versionLabel"></select></div>
+<button id="alternate" hidden></button>
+<div class="details"><span id="sub"></span><span id="openingChord" hidden></span></div>
+<p id="body"></p><div id="facts"></div>
+<section id="practice" hidden>
+<h3>Jump to a repeated note</h3>
+<div id="cues"></div>
+<p>The preview plays both strikes. The physical test is whether the wheel catches the second one.</p>
+<div class="tools">
+<a href="MUSIC.md" target="_blank" rel="noopener">Chopin Institute · CC BY 4.0 · keep credits with downloads</a>
+<a href="chopin/guide.pdf" target="_blank" rel="noopener">Five-turn guide (PDF)</a>
+<a href="chopin/recording.csv" download>Results sheet (CSV)</a>
+<a href="chopin/chopin-mm.dxf" download>Experimental cut file (DXF)</a>
+</div>
+</section>
+<div id="links"></div>
+</div>
+</article>
+</main>
+<dialog id="inspector" aria-labelledby="discTitle">
+<div class="inspector-head">
+<h2 id="discTitle"></h2>
+<button id="closeDisc" autofocus>Close</button>
+</div>
+<div id="discSources" class="sources"></div>
+<div id="largeDisc"></div>
+<div id="discInfo"></div>
+<div id="discWarning" hidden></div>
+<div class="progress"><button id="discPlay">Play</button><span id="discElapsed"></span>
+<input id="discSeek" type="range" min="0" step=".001" value="0" aria-label="Disc position"><span id="discEnd"></span></div>
+<div id="discStatus" role="status"></div>
+<div id="discVersion"></div>
+<p class="hint" id="discHint">Each hole lights when its trailing edge reaches the modeled release line.</p>
+</dialog>
+<footer class="wrap"><p><a href="MUSIC.md" target="_blank" rel="noopener">Music credits and reuse terms</a> · <a href="rights.json" download>Track manifest</a> · <a href="LICENSE.txt">Software license</a></p><details><summary>About the music and scores</summary>
+<p>These arrangements simulate a 20-tine Symphonium. Discs start at 28.126 seconds per turn. This collection leaves out arrangements that require a disc change. Some previews repeat the same disc. “Hear the join” plays four seconds on either side of the loop. Play All plays each title once. Revised arrangements come first. Choose Versions to hear the other takes. The button below Versions switches between the earlier and revised arrangements at the same point on the disc. Stars mark earlier picks. The test patterns are for checking the mechanism.</p>
+<p>Tap the disc to see the selected arrangement’s holes. The printed face rotates counterclockwise. The line shows the estimated release point for the trailing edge of each hole. Red outlines mark overlapping holes on the same wheel. The gap is the closest distance between music-hole edges. Same-wheel minima show the shortest solid arc and transit time between successive openings on a track. The diagrams use prototype dimensions and do not certify physical playback. Piano references play audio only. <a href="disc-notes.md" target="_blank" rel="noopener">Disc timing and archive notes (Markdown)</a></p>
+<p>Op. 10 No. 3 uses <a href="https://github.com/pl-wnifc/humdrum-chopin-first-editions/blob/main/kern/010-1b-Sm-003.krn">First Editions of Fryderyk Chopin’s Music</a> © 2017–2021 The Fryderyk Chopin Institute (nifc.pl), chopinscores.org, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Piano synthesized without recorded samples from the digital score with simplified dynamics and ornaments. The box plays a reduction in C with rewritten accompaniment. Op. 28 excerpts and transpositions from <a href="https://github.com/ksnortum/chopin-opus-28/releases/tag/v0.2">Knute Snortum’s scores</a> © 2023 under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Prokofiev excerpts follow the Gutheil score in the Dover reprint. Nos. 5 and 6 use right-hand piano comparisons.</p>
+<p>Scriabin after <a href="https://github.com/ksnortum/scriabin-opus-11">Knute Snortum’s edition</a> © 2023, transposed and reduced for the box, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Bach after <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1593">Hajo Dezelski’s Mutopia edition</a> © 2008, with simplified chords and altered pitches, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<p>Fauré’s <i>Pavane</i> follows the <a href="https://catalogue.bnf.fr/ark:/12148/cb42982677p">Hamelle solo piano edition (1889)</a>, plate J. 3033. H. The box plays in A minor with reduced chords and altered pitches.</p>
+</details>
+<small>Mr. Christmas Animated Holiday Symphonium · Model&nbsp;140-24021</small>
+</footer>
+</body></html>

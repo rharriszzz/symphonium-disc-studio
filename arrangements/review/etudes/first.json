@@ -1,0 +1,1182 @@
+{
+  "revolution_seconds": 28.126,
+  "title": "Chopin · Nouvelle Étude No. 1 in F minor · Complete rhythm",
+  "events": [
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 0.0
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 0.0
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 0.251125
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 0.334833333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 0.50225
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 0.669666667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 0.753375
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 1.0045
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 1.0045
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 1.255625
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 1.339333333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 1.50675
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 1.674166667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 1.757875
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 2.009
+    },
+    {
+      "voice": "theme",
+      "note": "C5",
+      "track": 8,
+      "time_seconds": 2.009
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 2.260125
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 2.343833333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 2.51125
+    },
+    {
+      "voice": "theme",
+      "note": "C5",
+      "track": 8,
+      "time_seconds": 2.678666667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 2.762375
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 3.0135
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 3.0135
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 3.264625
+    },
+    {
+      "voice": "theme",
+      "note": "C5",
+      "track": 8,
+      "time_seconds": 3.348333333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 3.51575
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 3.683166667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 3.766875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 4.018
+    },
+    {
+      "voice": "theme",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 4.018
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 4.269125
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 4.352833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 4.52025
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 4.687666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 4.771375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 5.0225
+    },
+    {
+      "voice": "theme",
+      "note": "G5",
+      "track": 12,
+      "time_seconds": 5.0225
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 5.273625
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 5.357333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 5.52475
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 5.692166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 5.775875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 6.027
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 6.027
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 6.278125
+    },
+    {
+      "voice": "theme",
+      "note": "E6",
+      "track": 17,
+      "time_seconds": 6.361833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 6.52925
+    },
+    {
+      "voice": "theme",
+      "note": "D6",
+      "track": 16,
+      "time_seconds": 6.696666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 6.780375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 7.0315
+    },
+    {
+      "voice": "theme",
+      "note": "C6",
+      "track": 15,
+      "time_seconds": 7.0315
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 7.282625
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 7.366333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 7.53375
+    },
+    {
+      "voice": "theme",
+      "note": "C6",
+      "track": 15,
+      "time_seconds": 7.701166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 7.784875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 8.036
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 8.036
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 8.287125
+    },
+    {
+      "voice": "theme",
+      "note": "C6",
+      "track": 15,
+      "time_seconds": 8.370833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 8.53825
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 8.705666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 8.789375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 9.0405
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 9.0405
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 9.291625
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 9.375333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 9.54275
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 9.710166667
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 9.793875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 10.045
+    },
+    {
+      "voice": "theme",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 10.045
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 10.296125
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 10.379833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 10.54725
+    },
+    {
+      "voice": "theme",
+      "note": "G5",
+      "track": 12,
+      "time_seconds": 10.714666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 10.798375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 11.0495
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 11.0495
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 11.300625
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 11.384333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 11.55175
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 11.719166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 11.802875
+    },
+    {
+      "voice": "bass",
+      "note": "E4",
+      "track": 3,
+      "time_seconds": 12.054
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 12.054
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 12.305125
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 12.388833333
+    },
+    {
+      "voice": "bass",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 12.55625
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 12.723666667
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 12.807375
+    },
+    {
+      "voice": "bass",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 13.0585
+    },
+    {
+      "voice": "theme",
+      "note": "G5",
+      "track": 12,
+      "time_seconds": 13.0585
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 13.309625
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 13.393333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 13.56075
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 13.728166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 13.811875
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 14.063
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 14.063
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 14.314125
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 14.397833333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 14.56525
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 14.732666667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 14.816375
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 15.0675
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 15.0675
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 15.318625
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 15.402333333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 15.56975
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 15.737166667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 15.820875
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 16.072
+    },
+    {
+      "voice": "theme",
+      "note": "C5",
+      "track": 8,
+      "time_seconds": 16.072
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 16.323125
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 16.406833333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 16.57425
+    },
+    {
+      "voice": "theme",
+      "note": "C5",
+      "track": 8,
+      "time_seconds": 16.741666667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 16.825375
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 17.0765
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 17.0765
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 17.327625
+    },
+    {
+      "voice": "theme",
+      "note": "C5",
+      "track": 8,
+      "time_seconds": 17.411333333
+    },
+    {
+      "voice": "bass",
+      "note": "F4",
+      "track": 4,
+      "time_seconds": 17.57875
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 17.746166667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 17.829875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 18.081
+    },
+    {
+      "voice": "theme",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 18.081
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 18.332125
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 18.415833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 18.58325
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 18.750666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 18.834375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 19.0855
+    },
+    {
+      "voice": "theme",
+      "note": "G5",
+      "track": 12,
+      "time_seconds": 19.0855
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 19.336625
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 19.420333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 19.58775
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 19.755166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 19.838875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 20.09
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 20.09
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 20.341125
+    },
+    {
+      "voice": "theme",
+      "note": "E6",
+      "track": 17,
+      "time_seconds": 20.424833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 20.59225
+    },
+    {
+      "voice": "theme",
+      "note": "D6",
+      "track": 16,
+      "time_seconds": 20.759666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 20.843375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 21.0945
+    },
+    {
+      "voice": "theme",
+      "note": "C6",
+      "track": 15,
+      "time_seconds": 21.0945
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 21.345625
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 21.429333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 21.59675
+    },
+    {
+      "voice": "theme",
+      "note": "C6",
+      "track": 15,
+      "time_seconds": 21.764166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 21.847875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 22.099
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 22.099
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 22.350125
+    },
+    {
+      "voice": "theme",
+      "note": "C6",
+      "track": 15,
+      "time_seconds": 22.433833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 22.60125
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 22.768666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 22.852375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 23.1035
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 23.1035
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 23.354625
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 23.438333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 23.60575
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 23.773166667
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 23.856875
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 24.108
+    },
+    {
+      "voice": "theme",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 24.108
+    },
+    {
+      "voice": "bass",
+      "note": "D4",
+      "track": 2,
+      "time_seconds": 24.359125
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 24.442833333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 24.61025
+    },
+    {
+      "voice": "theme",
+      "note": "G5",
+      "track": 12,
+      "time_seconds": 24.777666667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 24.861375
+    },
+    {
+      "voice": "bass",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 25.1125
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 25.1125
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 25.363625
+    },
+    {
+      "voice": "theme",
+      "note": "D5",
+      "track": 9,
+      "time_seconds": 25.447333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 25.61475
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 25.782166667
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 25.865875
+    },
+    {
+      "voice": "bass",
+      "note": "E4",
+      "track": 3,
+      "time_seconds": 26.117
+    },
+    {
+      "voice": "theme",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 26.117
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 26.368125
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 26.451833333
+    },
+    {
+      "voice": "bass",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 26.61925
+    },
+    {
+      "voice": "theme",
+      "note": "A5",
+      "track": 13,
+      "time_seconds": 26.786666667
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 26.870375
+    },
+    {
+      "voice": "bass",
+      "note": "E5",
+      "track": 10,
+      "time_seconds": 27.1215
+    },
+    {
+      "voice": "theme",
+      "note": "G5",
+      "track": 12,
+      "time_seconds": 27.1215
+    },
+    {
+      "voice": "bass",
+      "note": "B4",
+      "track": 7,
+      "time_seconds": 27.372625
+    },
+    {
+      "voice": "theme",
+      "note": "F5",
+      "track": 11,
+      "time_seconds": 27.456333333
+    },
+    {
+      "voice": "bass",
+      "note": "G4",
+      "track": 5,
+      "time_seconds": 27.62375
+    },
+    {
+      "voice": "theme",
+      "note": "B5",
+      "track": 14,
+      "time_seconds": 27.791166667
+    },
+    {
+      "voice": "bass",
+      "note": "A4",
+      "track": 6,
+      "time_seconds": 27.874875
+    }
+  ]
+}

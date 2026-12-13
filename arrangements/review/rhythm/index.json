@@ -1,0 +1,106 @@
+{
+  "prelude1": {
+    "previous": "37",
+    "title": "All 34 bars · six-note flow",
+    "body": "The little broken chords now keep moving through each beat. The disc keeps all 151 right-hand and 112 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude6": {
+    "previous": "31",
+    "title": "All 48 upper pulses",
+    "body": "Listen for the repeated upper note over the left-hand tune. It changes octave on three beats per pass to let both hands sound. The disc keeps all 44 left-hand and 48 right-hand attacks, counting chords once. Chords are reduced and registers change."
+  },
+  "prelude7": {
+    "previous": "25",
+    "title": "Cadence with grace note",
+    "body": "Listen for the quick grace note at 0:25.7 before the cadence. The disc keeps all 49 right-hand and 32 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude11": {
+    "previous": "39",
+    "title": "Repeated notes and grace notes",
+    "body": "The repeated notes carry the pulse through the runs. Listen also for the quick turns before the longer notes. The disc keeps all 149 right-hand and 115 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude13": {
+    "previous": "23",
+    "title": "Both hands · quintuplet and turns",
+    "body": "The quintuplet stays in place. The added bass at 0:10 and the two quick lead-ins restore the missing pulses. The disc keeps all 24 right-hand and 96 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude15": {
+    "previous": "27",
+    "title": "Raindrop · full turn",
+    "body": "The fast ornamental figure at 0:13 follows the piano timing. Listen to the repeated G below it. The disc keeps all 38 right-hand and 52 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude17": {
+    "previous": "21",
+    "title": "All 96 left-hand pulses",
+    "body": "The accompaniment continues under the long notes. Listen near 0:26 for the missing half beat in bar 17. The disc keeps all 90 right-hand and 96 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude21": {
+    "previous": "33",
+    "title": "Grace notes and moving bass",
+    "body": "The four short ornaments return along with the accompaniment at 0:18.8. The disc keeps all 18 right-hand and 48 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "prelude23": {
+    "previous": "29",
+    "title": "Triplets against sixteenths",
+    "body": "Listen at 0:10.5 and 0:24.6 for the bass playing three against four. The left-hand ornaments in bar 10 also return. The disc keeps all 128 right-hand and 48 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "op10compact": {
+    "previous": "2",
+    "title": "Shortened · both hands",
+    "body": "Bars 1–5 lead into 14–21. This keeps the five quick repeats and fills in the accompaniment. The disc covers 63 melody and 83 accompaniment positions. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "op10opening": {
+    "previous": "4",
+    "title": "Opening · both hands",
+    "body": "The pickup and first eight bars with a moving inner line. The disc covers 38 melody and 56 accompaniment positions. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "op10brisk": {
+    "previous": "6",
+    "title": "All 21 bars · both hands",
+    "body": "At this speed the entire first section fits in one turn. The eight repeated attacks return. The fast tempo is an experiment. The disc covers 100 melody and 139 accompaniment positions. Chords are reduced and registers change. Chromatic notes move to neighboring white keys."
+  },
+  "visions5": {
+    "previous": "vision5",
+    "title": "All 114 right-hand attacks",
+    "body": "All 17 missing right-hand strikes return, including the quick repeats. The piano gives the upper line alone. The box keeps a simplified bass. Chromatic notes move to nearby white keys."
+  },
+  "visions6": {
+    "previous": "vision6",
+    "title": "All 97 right-hand attacks",
+    "body": "All 12 missing right-hand strikes return, including the two short gaps at 0:10.3 and 0:14.9. The piano gives the upper line alone. The box keeps a simplified bass. Chromatic notes move to nearby white keys."
+  },
+  "scriabin": {
+    "previous": "76",
+    "title": "Sixteenths · both statements",
+    "body": "Both eight-bar phrases follow the printed 6/8. The bass now has six notes per dotted beat, 192 in all. The hands keep a common tempo. Ties ring through. Chords are reduced and several accidentals change."
+  },
+  "bach": {
+    "title": "All 16 bars · two parts",
+    "body": "The running eighths pass from hand to hand. Listen for the quicker sixteenths in bar 14. This follows both parts, reducing chords to one pitch, moving octaves and adapting B-flat and F-sharp. The mordents are plain notes."
+  },
+  "bort-six": {
+    "previous": "79",
+    "title": "Bars 1–6 · inner line",
+    "body": "Listen to the extra line under the melody in bars 5 and 6, especially the last sixteenth of bar 5. The bass triplets continue unchanged in time. Octaves and accidentals are adapted."
+  },
+  "bort-four": {
+    "previous": "80",
+    "title": "Bars 3–6 twice · inner line",
+    "body": "Listen to the extra line under the melody in bars 5 and 6, especially the last sixteenth of bar 5. The bass triplets continue unchanged in time. Octaves and accidentals are adapted."
+  },
+  "dvorak": {
+    "previous": "70",
+    "title": "Violin and running piano figure",
+    "body": "All 40 violin attacks, plus the piano’s eighth and two sixteenths on each beat. The piano figure is reduced to one pitch at each of its 192 attacks. The two quick violin repeats stay on the beat. The sustained piano bass is omitted."
+  },
+  "franck": {
+    "title": "Bauer · bars 1–5",
+    "bauer_bars": 5,
+    "body": "The melody and both bass notes now start together. All 98 notes follow the solo-piano score in 9/8. The box plays in A minor. In bars 4–5 it lowers five G♯s to G and two F♯s to F. Choose Piano for the original B minor at the same tempo."
+  },
+  "franck-three": {
+    "title": "Bauer · bars 1–3 twice",
+    "bauer_bars": 3,
+    "body": "The first three bars fit in A minor with no chromatic substitutions. The bass moves up by octaves. The third bar loops back to the opening before the chromatic passage. Choose Piano to hear the same cut in B minor."
+  }
+}

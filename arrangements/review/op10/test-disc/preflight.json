@@ -1,0 +1,84 @@
+{
+  "status": "nominal CAD has positive clearances; supplier process and fit unverified",
+  "different_wheel_contacts": 0,
+  "units": "inch",
+  "disc_diameter_in": 7.0,
+  "expected_dxf_counts": {
+    "CIRCLE": 115,
+    "LINE": 572
+  },
+  "drive_openings": 143,
+  "music_holes": 113,
+  "tracks_present": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "clearances_in": {
+    "drive_to_drive": 0.05601713975756709,
+    "drive_to_outer_edge": 0.07670421961525431,
+    "drive_to_center_hole": 3.2229999999999994,
+    "music_to_drive": 0.42858416712757147,
+    "music_to_outer_edge": 0.6055840000000003,
+    "music_to_center_hole": 0.7916799999999998,
+    "label_to_innermost_possible_music_hole": 0.14167999999999992,
+    "music_to_music": 0.023855816201677593
+  },
+  "clearances_mm": {
+    "drive_to_drive": 1.4228353498422042,
+    "drive_to_outer_edge": 1.9482871782274593,
+    "drive_to_center_hole": 81.86419999999998,
+    "music_to_drive": 10.886037845040315,
+    "music_to_outer_edge": 15.381833600000007,
+    "music_to_center_hole": 20.108671999999995,
+    "label_to_innermost_possible_music_hole": 3.598671999999998,
+    "music_to_music": 0.6059377315226109
+  },
+  "minimum_attack_gap_seconds": 0.0,
+  "wheel_reset": {
+    "pairs": 113,
+    "shortest_arc": {
+      "track": 10,
+      "first_s": 3.033196078,
+      "next_s": 3.308941176,
+      "arc_mm": 0.6063697472224487,
+      "solid_ms": 53.140610218933276
+    },
+    "shortest_time": {
+      "track": 10,
+      "first_s": 3.033196078,
+      "next_s": 3.308941176,
+      "arc_mm": 0.6063697472224487,
+      "solid_ms": 53.140610218933276
+    },
+    "below_factory": 12
+  },
+  "release": {
+    "model": "trailing_edge",
+    "effective_travel_mm": 2.2,
+    "status": "Rounded five-disc estimate for nominal 0.116 inch holes. Variable diameter response unverified. See docs/RELEASE_TIMING.md."
+  },
+  "center_fit": {
+    "post_diameter_in": 0.1925,
+    "nominal_hole_diameter_in": 0.2,
+    "diametral_clearance_in": 0.007500000000000007,
+    "radial_clearance_in": 0.0037500000000000033,
+    "diametral_clearance_mm": 0.19050000000000017,
+    "status": "positive nominal clearance; finished-hole tolerance and fit unverified"
+  },
+  "limits": "nominal geometry only; excludes kerf, tolerances, corner rounding, thickness, finished post fit and tine reset/decay"
+}
