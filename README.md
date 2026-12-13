@@ -16,6 +16,10 @@ Read [music credits and terms](MUSIC.md) before sharing. The three Fauré excerp
 
 ## Try it
 
+[Play the interactive Pavane demo](https://rharriszzz.github.io/symphonium-disc-studio/) on GitHub Pages. Switch between music box and piano while the disc turns. The page uses bars 27–34, the two published recordings and the matching hole layout.
+
+To build that page locally, run `python3 pages/build.py` from the repository root with an empty or absent `output/pages` directory. Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory output/pages`. The Pages workflow publishes that directory alone. If the excerpt changes, refresh the two MP3s in `pages/` from the reviewed web build and recheck the credits and layout.
+
 Open [listening/index.html](listening/index.html) locally in Chrome. Keep its adjacent files together. Run `python3 scripts/build_listening.py` for standalone HTML in output/review. See [web](web/README.md) for the single-disc playlist with moving diagrams.
 
 For the core CLI use Python 3.11 or later from this directory.

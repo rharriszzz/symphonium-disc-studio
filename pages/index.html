@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Symphonium Disc Studio · Richard Harris</title>
+  <meta name="description" content="Hear Fauré’s Pavane on a simulated 20-note music box, follow the turning disc, and compare the same eight bars on piano.">
+  <meta name="theme-color" content="#f8f5ec">
+  <link rel="canonical" href="https://rharriszzz.github.io/symphonium-disc-studio/">
+  <link rel="icon" href="note.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="playback.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="https://rharriszzz.github.io/"><img src="note.svg" width="34" height="34" alt="">Richard Harris</a>
+  <nav aria-label="Project"><a href="#mechanism">How it works</a><a href="https://github.com/rharriszzz/symphonium-disc-studio">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="intro">
+      <p class="eyebrow">A 20-note music box</p>
+      <h1 id="title">Symphonium<br> <em>Disc Studio</em></h1>
+      <p class="lead">Watch a disc play eight bars of Fauré’s <i>Pavane</i>. Switch to piano to hear how the melody and bass fit the music box’s 20 notes.</p>
+      <div class="player" role="group" aria-label="Pavane, Op. 50, measures 27 to 34">
+        <div class="controls">
+          <button id="play" disabled><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path id="symbol" d="M5 2L18 10L5 18Z"/></svg><span id="label">Play</span></button>
+          <div class="switch" role="group" aria-label="Instrument">
+            <button id="box" aria-pressed="true">Music box</button><button id="piano" aria-pressed="false">Piano</button>
+          </div>
+        </div>
+        <div class="time"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="28.125" value="0" step="0.001" aria-label="Position in Pavane"><span>0:28</span></div>
+        <div id="status" role="status"></div>
+        <noscript>Enable JavaScript to play the disc, or <a href="54.mp3">listen to the recording</a>.</noscript>
+      </div>
+      <a class="listen" href="https://symphonium-listening-room.rharriszzz.chatgpt.site/">Explore 24 pieces in the Listening Room <span>→</span></a>
+    </div>
+    <figure>
+      <div class="turntable">
+        <svg id="disc" viewBox="-3.78 -3.8 7.56 7.56" role="img" aria-labelledby="discCaption">
+          <g id="rings"></g>
+          <g id="rotor" fill="#092d2e">
+            <g id="teeth"></g><g id="holes"></g>
+            <circle r=".811" fill="#103f3c" stroke="#ffe4a0" stroke-width=".017"/>
+            <circle r=".748" fill="none" stroke="#d7ae63" stroke-width=".01"/>
+            <g id="rosette"></g>
+            <circle id="spindle" stroke="#ffd688" stroke-width=".035"/>
+          </g>
+          <g id="reader">
+            <path d="M-.10 -3.735 H.10 L0 -3.54Z" fill="#ffe4a0"/>
+            <path d="M0 -3.27V-.85" stroke="#103f3c" stroke-width=".022"/>
+            <g id="lights"></g>
+          </g>
+        </svg>
+      </div>
+      <figcaption id="discCaption">Gabriel Fauré <span>·</span> Pavane, Op. 50 <span>·</span> Bars 27–34</figcaption>
+    </figure>
+  </section>
+  <section class="wrap explanation" id="mechanism" aria-labelledby="how">
+    <h2 id="how">How the disc plays</h2>
+    <div class="columns">
+      <section><h3>20 tracks</h3><p>Each ring lines up with a different steel tine. The lowest notes sit near the center. The square holes around the rim engage the drive gear.</p></section>
+      <section><h3>98 plucks</h3><p>A round hole catches a small wheel that lifts and releases a tine. The white flashes mark the modeled plucks. Several tines can sound at once.</p></section>
+      <section><h3>One turn</h3><p>The disc takes 28.126 seconds to turn. The piano follows the same clock, so you can switch instruments anywhere in the phrase.</p></section>
+    </div>
+    <details><summary>About the arrangement and the prototype</summary>
+      <p>The piano model follows the <a href="https://catalogue.bnf.fr/ark:/12148/cb42982677p">Hamelle edition of 1889</a> in F-sharp minor. The disc moves the music to A minor, reduces the chords and lowers the final melody notes of bars 29 and 33 by a semitone. It keeps all 34 melody attacks.</p>
+      <p>This independent project models the Mr. Christmas Holiday Symphonium. The sound and disc motion are simulated. Physical fit and reliable playback still need testing. <a href="credits.json">Clip credits</a> · <a href="https://github.com/rharriszzz/symphonium-disc-studio/blob/main/MUSIC.md">Music and reuse terms</a></p>
+    </details>
+    <details id="audioDiagnostics"><summary>Audio diagnostics</summary></details>
+  </section>
+</main>
+<footer class="wrap"><a href="https://rharriszzz.github.io/">← All projects</a><a href="https://github.com/rharriszzz/symphonium-disc-studio">Disc Studio source code ↗</a></footer>
+</body>
+</html>
