@@ -9,8 +9,14 @@ const hash=b=>createHash('sha256').update(b).digest('hex')
 const clips=JSON.parse(read('public/catalog.js').split('const durations = ')[1])
 const extra=Buffer.from('synthetic test clip')
 const payload=process.argv[2] ? read(process.argv[2]) : JSON.stringify({
-  'index.html':'<body><!-- account --><script src="members/catalog.js"></script></body>',
-  'catalog.js':'synthetic catalogue', 'discs.js':'synthetic layout','disc-notes.md':'test notes',
+  'index.html':'<body><!-- account --><div id="links"></div><script src="members/catalog.js"></script></body>',
+  'catalog.js':'const pieces = '+JSON.stringify([
+    {title:'Sample',group:'Demo',tracks:[{k:'sample-only',comparison:true,pianoKey:'2p'},{k:'2'}]},
+    {title:'Another',group:'Demo',tracks:[{k:'54'}]},
+    {title:'Test',group:'Tests',tracks:[{k:'check'}]}
+  ])+'\nconst durations = '+JSON.stringify({...clips,'sample-only':12}),
+  'discs.js':'const discs = '+JSON.stringify({layouts:{'sample-only':{holes:[]},'54':{holes:[[1]]}}}),
+  'disc-notes.md':'test notes',
   'audio.json':JSON.stringify({'/audio/sample-only.mp3':hash(extra)})
 })
 const revision=hash(payload)
@@ -88,7 +94,7 @@ test('all public and private recordings and documents match the original bytes',
     assert.equal(await (await request('/members/'+name,owner)).text(),files[name])
   }
 })
-test('no bucket passthrough, writable routes or private payload in the final build',async()=>{
+test('no bucket passthrough, import routes or private payload in the final build',async()=>{
   for(const path of ['/library/catalog.js','/members/audio.json','/members/index.html','/worker.js',
         '/.openai/hosting.json','/constructor','/audio/..%2fmembers/catalog.js','/editions/'+revision+'/catalog.js',
         '/mp3/'+Object.values(protectedAudio)[0]]){
@@ -96,7 +102,7 @@ test('no bucket passthrough, writable routes or private payload in the final bui
   }
   for(const path of ['/','/import','/members/catalog.js'])assert.equal((await request(path,owner,'POST')).status,404)
   const bundle=read('dist/server/index.js')
-  for(const marker of [...Object.keys(protectedAudio),...Object.values(protectedAudio),revision,'BUCKET.put('])
+  for(const marker of [...Object.keys(protectedAudio),...Object.values(protectedAudio),revision,'/audio-import','/import'])
     assert.ok(!bundle.includes(marker))
 })
 test('account navigation distinguishes the public and full collections',async()=>{
@@ -126,5 +132,105 @@ test('local source links and credits work without a repository login',async()=>{
     const r=await request(path)
     assert.equal(r.status,200)
     assert.equal(await r.text(),read('public'+path))
+  }
+})
+
+const music=JSON.parse(files['catalog.js'].slice('const pieces = '.length).split('\nconst durations = ')[0])
+const songs=music.filter(p=>p.group!=='Tests')
+const layouts=JSON.parse(files['discs.js'].slice('const discs = '.length)).layouts
+const publishing={...owner,Origin:'https://localhost','X-Share-Piece':'1'}
+const endpoint=p=>'/members/share/'+p.tracks[0].k
+const makeStore=()=>({
+  ...env,BUCKET:{
+    get:env.BUCKET.get,
+    async put(key,data,options){
+      assert.match(key,/^pieces\/[0-9a-f]{64}$|^piece-ids\/[0-9a-f]{64}\/[A-Za-z0-9_-]+$/)
+      assert.equal(options.onlyIf.get('If-None-Match'),'*')
+      if(storage.has(key))return null
+      storage.set(key,Buffer.from(data))
+      return {}
+    }
+  }
+})
+async function share(piece){
+  const r=await request(endpoint(piece),publishing,'POST',makeStore())
+  assert.equal(r.status,200)
+  assert.match(r.headers.get('Cache-Control'),/no-store/)
+  const path=await r.text()
+  assert.match(path,/^\/listen#[a-f0-9]{64}$/)
+  return {'X-Piece-Link':path.split('#')[1]}
+}
+test('only the sharing owner can issue a link for a known musical title',async()=>{
+  const url=endpoint(songs[0])
+  const multiple={...makeStore(),LISTENERS:'test@example.org,other@example.org',SHARE_OWNER:'test@example.org'}
+  const before=storage.size
+  for(const headers of [{},visitor,owner,{...publishing,Origin:'https://other.example'},
+    {...publishing,...visitor},{...publishing,'X-Share-Piece':''}]){
+    assert.equal((await request(url,headers,'POST',multiple)).status,404)
+  }
+  assert.equal((await request(url,publishing,'POST',{...multiple,SHARE_OWNER:''})).status,404)
+  assert.equal((await request(url,publishing)).status,404)
+  for(const path of [endpoint(music.find(p=>p.group==='Tests')),'/members/share/unknown','/import','/audio-import']){
+    assert.equal((await request(path,publishing,'POST',multiple)).status,404)
+  }
+  assert.equal(storage.size,before)
+  for(const headers of [owner,visitor,{}]){
+    const html=await (await request('/',headers,'GET',multiple)).text()
+    assert.equal(html.includes('id="sharePiece"'),headers===owner)
+  }
+})
+test('a forwarded link is independent of login, the ordinary music library and future editions',async()=>{
+  const page=await request('/listen',owner)
+  assert.match(page.headers.get('X-Robots-Tag'),/noindex/)
+  const html=await page.text()
+  assert.match(html,/src="shared.js"/)
+  assert.doesNotMatch(html,/catalog\.js|discs\.js|members\/|id="sharePiece"|id="signin"/)
+  const [link,same]=await Promise.all([share(songs[0]),share(songs[0])])
+  assert.deepEqual(link,same)
+  for(const l of [{},{'X-Piece-Link':'abc'},{'X-Piece-Link':'0'.repeat(64)}]){
+    for(const method of ['GET','HEAD'])assert.equal((await request('/shared/piece',l,method)).status,404)
+  }
+  for(const path of paths)assert.equal((await request(path,link)).status,404)
+  assert.equal(await (await request('/session',link)).text(),'anonymous')
+  assert.equal((await request(endpoint(songs[1]),link,'POST')).status,404)
+  for(const account of [owner,visitor,{}]){
+    const r=await request('/shared/piece?track=other',{...account,...link},'GET',{...env,ROOM_LIBRARY:'b'.repeat(64)})
+    assert.equal((await r.json()).piece.title,songs[0].title)
+  }
+})
+test('each piece exposes exactly its own arrangements, comparisons, layouts and audio',async()=>{
+  const tokens=new Set()
+  for(const p of songs){
+    const link=await share(p)
+    const token=link['X-Piece-Link']
+    assert.ok(!tokens.has(token))
+    tokens.add(token)
+    const r=await request('/shared/piece',link)
+    assert.match(r.headers.get('Cache-Control'),/no-store/)
+    const data=await r.json()
+    assert.deepEqual(Object.keys(data).sort(),['discs','durations','piece'])
+    assert.deepEqual(data.piece,{...p,links:[]})
+    const keys=new Set()
+    for(const t of p.tracks){
+      keys.add(t.k)
+      if(t.comparison)keys.add(t.pianoKey||t.k+'p')
+    }
+    assert.deepEqual(new Set(Object.keys(data.durations)),keys)
+    assert.deepEqual(data.discs.layouts,Object.fromEntries(Object.entries(layouts).filter(([k])=>keys.has(k))))
+    for(const key of keys){
+      const normal='/audio/'+key+'.mp3'
+      const original='/audio/original-'+key+'.mp3'
+      const expected=protectedAudio[original]||protectedAudio[normal]||hash(readFileSync('public'+normal))
+      const a=await request('/shared'+normal,link)
+      assert.equal(a.status,200)
+      assert.equal(hash(Buffer.from(await a.arrayBuffer())),expected)
+      assert.match(a.headers.get('Cache-Control'),/no-store/)
+    }
+    for(const other of songs){
+      const key=other.tracks[0].k
+      if(!keys.has(key))assert.equal((await request('/shared/audio/'+key+'.mp3',link,'HEAD')).status,404)
+    }
+    for(const path of ['/shared/audio/constructor.mp3','/shared/catalog.js','/shared/discs.js','/shared/audio.json'])
+      assert.equal((await request(path,link)).status,404)
   }
 })

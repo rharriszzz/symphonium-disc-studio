@@ -63,12 +63,118 @@ async function protectedRoute(env,path,head){
   return Object.hasOwn(hashes,path) ? audio(env,hashes[path],head) : missing()
 }
 
+// Sharing is separate from library membership. Multiple listeners require an
+// explicit sharing owner. No public request can select an edition or object key.
+function canShare(request,env,member){
+  const owner=(env.SHARE_OWNER || env.LISTENERS || '').trim().toLowerCase()
+  return member && !!owner && request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()===owner
+}
+
+const sharePanel = `<details id="sharePiece">
+  <summary>Share piece</summary>
+  <p id="shareTitle"></p>
+  <p>Anyone with this permanent link can play and forward all versions of this piece without signing in. Share only if you have permission for all included music and recordings.</p>
+  <button id="getLink" type="button">Get permanent link</button>
+  <div id="linkResult" hidden>
+    <input id="pieceURL" aria-label="Permanent listening link" readonly>
+    <button id="copyLink" type="button">Copy link</button>
+  </div>
+  <p role="status" id="linkStatus"></p>
+</details>`
+
+const noIndex = res => {
+  res.headers.set('X-Robots-Tag','noindex, nofollow, noarchive')
+  return res
+}
+
+function listeningPage(head){
+  // Use the same player and styling without loading either library.
+  const html=edition['/index.html'][1]
+    .replace('<body>','<body data-collection="piece">')
+    .replace('<script defer src="catalog.js"></script>','')
+    .replace('<script defer src="discs.js"></script>','')
+    .replace('src="player.js"','src="shared.js"')
+    .replace('<!-- account -->','<span id="sharedStatus" role="status">Loading shared piece…</span>')
+    .replace('Music credits and reuse terms','Public edition credits and reuse terms')
+    .replace('Track manifest','Public track manifest')
+  return noIndex(response(html,'text/html; charset=utf-8',200,head))
+}
+
+async function snapshot(env,first){
+  const catalog=await (await memberFile(env,'catalog.js')).text()
+  const [list,times]=catalog.split('\nconst durations = ')
+  const piece=JSON.parse(list.slice('const pieces = '.length))
+    .find(p=>p.group!=='Tests' && p.tracks[0]?.k===first)
+  if(!piece)return null
+  const allTimes=JSON.parse(times)
+  const index=await (await memberFile(env,'audio.json')).json()
+  const geometry=await (await memberFile(env,'discs.js')).text()
+  const {turn,start,travel,diameter,center,tracks,names,nominal,drive,layouts}=
+    JSON.parse(geometry.slice('const discs = '.length))
+  const discs={turn,start,travel,diameter,center,tracks,names,nominal,drive,layouts:{}}
+  const durations={}, hashes={}
+  const include=key=>{
+    if(!/^[A-Za-z0-9_-]+$/.test(key) || !(allTimes[key]>0))throw Error('Invalid clip')
+    const path='/audio/'+key+'.mp3'
+    const hash=index['/audio/original-'+key+'.mp3'] ?? index[path] ?? edition[path]?.[1]
+    if(!digest.test(hash))throw Error('Missing clip')
+    hashes[key]=hash
+    durations[key]=allTimes[key]
+    if(Object.hasOwn(layouts,key))discs.layouts[key]=layouts[key]
+  }
+  for(const track of piece.tracks){
+    include(track.k)
+    if(track.comparison)include(track.pianoKey || track.k+'p')
+  }
+  // Exclude auxiliary pages for other works. Preserve source credits.
+  piece.links=[]
+  return {view:{piece,discs,durations},hashes}
+}
+
+async function issueLink(env,first){
+  // Reuse one random identifier per piece and edition, including concurrent clicks.
+  const pointer='piece-ids/'+env.ROOM_LIBRARY+'/'+first
+  const fresh={onlyIf:new Headers({'If-None-Match':'*'})}
+  let token=await (await env.BUCKET.get(pointer))?.text()
+  if(!token){
+    const record=await snapshot(env,first)
+    if(!record)return missing()
+    const bytes=crypto.getRandomValues(new Uint8Array(32))
+    token=Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')
+    if(!await env.BUCKET.put('pieces/'+token,JSON.stringify(record),fresh))return unavailable()
+    if(!await env.BUCKET.put(pointer,token,fresh))token=await (await env.BUCKET.get(pointer)).text()
+  }
+  if(!digest.test(token))return unavailable()
+  return response('/listen#'+token,'text/plain')
+}
+
+async function readLink(request,env,path,head){
+  const token=request.headers.get('X-Piece-Link')
+  if(!digest.test(token) || !configured(env))return missing()
+  const clip=/^\/shared\/audio\/([A-Za-z0-9_-]+)\.mp3$/.exec(path)
+  if(path!=='/shared/piece' && !clip)return missing()
+  const record=await env.BUCKET.get('pieces/'+token)
+  if(!record)return missing()
+  const {view,hashes}=await record.json()
+  if(!clip)return response(JSON.stringify(view),'application/json',200,head)
+  if(!Object.hasOwn(hashes,clip[1]))return missing()
+  return audio(env,hashes[clip[1]],head)
+}
+
 async function serve(request,env){
   const url=new URL(request.url), path=url.pathname
   const head=request.method==='HEAD'
-  if(!head && request.method!=='GET') return missing()
   const role=access(request,env)
   const member=role==='member'
+  if(request.method==='POST'){
+    const issue=/^\/members\/share\/([A-Za-z0-9_-]+)$/.exec(path)
+    if(!issue || !canShare(request,env,member) || request.headers.get('Origin')!==url.origin ||
+       request.headers.get('X-Share-Piece')!=='1')return missing()
+    return issueLink(env,issue[1])
+  }
+  if(!head && request.method!=='GET') return missing()
+  if(path==='/listen')return listeningPage(head)
+  if(path.startsWith('/shared/'))return noIndex(await readLink(request,env,path,head))
   if(path==='/' || path==='/index.html' || path==='/public'){
     const full=member && path!=='/public' && url.searchParams.get('edition')!=='public'
     let html=edition['/index.html'][1]
@@ -76,6 +182,7 @@ async function serve(request,env){
       const page=await memberFile(env,'index.html')
       if(!page) return unavailable()
       html=await page.text()
+      if(canShare(request,env,member))html=html.replace('<div id="links"></div>', '<div id="links"></div>'+sharePanel)
     }
     const navigation=configured(env) ? account(role,full) : ''
     return response(html.replace('<!-- account -->',navigation),'text/html; charset=utf-8',200,head)

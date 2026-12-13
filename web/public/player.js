@@ -4,6 +4,8 @@ const narrow = matchMedia('(max-width:860px)')
 const fold = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const fmt = sec => Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')
 const full=document.body?.dataset?.collection==='full'
+const shared=document.body?.dataset?.collection==='piece'
+const pieceToken=shared ? location.hash.slice(1) : ''
 const originals=new Set((document.body?.dataset?.originals||'').split(' '))
 const factory = 'Factory discs'
 const params = new URLSearchParams(location.search)
@@ -28,6 +30,7 @@ let piano=variant>=0 && params.get('piano')==='1' && pieces[selected].tracks[var
 if(variant<0)variant=0
 let pairKey=null
 function syncURL(){
+  if(shared)return
   const url=new URL(location.href)
   const collection=Object.keys(collections).find(k=>collections[k]===group)
   if(collection)url.searchParams.set('collection',collection)
@@ -134,6 +137,54 @@ function showSources(p,t){
     }
   }
 }
+// A piece change must never leave the previous piece's URL on screen.
+function resetSharePanel(piece){
+  if(!full)return
+  const panel=$('sharePiece')
+  if(!panel || panel.dataset.first===piece.tracks[0].k)return
+  const first=piece.tracks[0].k
+  panel.dataset.first=first
+  panel.hidden=piece.group==='Tests'
+  panel.open=false
+  const input=$('pieceURL'), status=$('linkStatus'), button=$('getLink')
+  $('shareTitle').textContent=piece.title+' · '+piece.tracks.length+(piece.tracks.length===1?' version':' versions')
+  input.value=''
+  status.textContent=''
+  $('linkResult').hidden=true
+  button.disabled=button.hidden=false
+  button.onclick=async()=>{
+    button.disabled=true
+    status.textContent='Preparing link…'
+    try{
+      const r=await fetch('/members/share/'+encodeURIComponent(first),{
+        method:'POST',headers:{'X-Share-Piece':'1'},redirect:'error',cache:'no-store'
+      })
+      const path=await r.text()
+      if(panel.dataset.first!==first)return
+      if(!r.ok || !/^\/listen#[0-9a-f]{64}$/.test(path))throw Error()
+      input.value=location.origin+path
+      button.hidden=true
+      $('linkResult').hidden=false
+      status.textContent=''
+    }catch{
+      if(panel.dataset.first===first){
+        button.disabled=false
+        status.textContent='Could not get a link. Check your sign-in and connection, then try again.'
+      }
+    }
+  }
+  $('copyLink').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(input.value)
+      if(panel.dataset.first===first)status.textContent='Link copied.'
+    }catch{
+      if(panel.dataset.first!==first)return
+      input.focus()
+      input.select()
+      status.textContent='Select Copy to copy the highlighted link.'
+    }
+  }
+}
 function title(){
   const p=pieces[selected],t=current()
   syncURL()
@@ -160,6 +211,7 @@ function title(){
   $('versions').value=variant
   $('versions').disabled=p.tracks.length===1
   showSources(p,t)
+  resetSharePanel(p)
   $('links').replaceChildren()
   const cues=discs.layouts[t.k]?.cues
   $('practice').hidden=!cues
@@ -211,7 +263,11 @@ function select(i,j,fromQueue=false){
 const audio = createPlayback({
   async load(key, signal){
     const file=originals.has(key)?'original-'+key:key
-    const response = await fetch('audio/'+file+'.mp3', {signal})
+    const response = shared
+      ? await fetch('/shared/audio/'+encodeURIComponent(key)+'.mp3',{
+          signal,headers:{'X-Piece-Link':pieceToken},redirect:'error',cache:'no-store'
+        })
+      : await fetch('audio/'+file+'.mp3', {signal})
     if(!response.ok)throw Error('HTTP '+response.status+'. Check your connection.')
     return response.arrayBuffer()
   },

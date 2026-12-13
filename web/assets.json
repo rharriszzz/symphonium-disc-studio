@@ -110,9 +110,10 @@
   "note.svg": "dacba2878c06351337c7a21945f3f6aeb921f5203141e298bd88cc0b30ef6bb3",
   "piano-keys.json": "1b8ffcbb278b108337b4d1201504bbf440205dd39add0ab692b8b51ed1006164",
   "playback.js": "9c5c708639b5725a4cd8f2bf7ffd2a0ecbc5c8bd81e1ed66f8ed6c49a992411c",
-  "player.js": "b0c4bfa693d37e4ddde4c3b3a128cb9f6b2bcf6d17ed146f93ee39e3abd00f9f",
+  "player.js": "b27bdf08a32ffe3d57b6247684016eaa564ab822b909c93dfd1d6fb9d9375612",
   "rights.json": "8d18d7b0af4e539e7eff99b07dea896b998ef25028dd8b5465bc561c63040a93",
-  "room.css": "388b723aa3d44252f048f5c54c3762e9dfe604744fce5b107b004c148af99cf3",
+  "room.css": "d93e51b816b3235cec18297004f5f08cfac0dfc2894b10b02fa941e4a778b7eb",
+  "shared.js": "b547203722b74f7e4a728e2e5944783a53964cac5303f7d127ea3525c436b22e",
   "sources/minimal_example.json": "c41481ea7f4e6141194bfbe6c4deca3f68a99b690f2514b7211054c257c43e1d",
   "sources/pachelbel_sampler.json": "ba70030defdd053ef057fe0fbe2d540403c34042e1a4b08463fa1a2d531cc4b7",
   "sources/tine-sequence.txt": "65d11e28d9ee3ac6c3cb198e2f8ec585855d8b26e425ac9a43333f2266d6be61"

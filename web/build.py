@@ -10,7 +10,7 @@ TYPES = {'html':'text/html; charset=utf-8','js':'text/javascript; charset=utf-8'
          'css':'text/css; charset=utf-8','svg':'image/svg+xml','pdf':'application/pdf',
          'dxf':'application/dxf','csv':'text/csv','md':'text/plain; charset=utf-8','txt':'text/plain; charset=utf-8','json':'application/json'}
 SHARED = ['MUSIC.md','rights.json','LICENSE.txt','piano-keys.json','index.html','catalog.js','discs.js','disc-notes.md','note.svg','player.js','room.css',
-          'drawing.js','playback.js','Chopin-Etude-Rhythms.html','chopin/chopin-mm.dxf',
+          'drawing.js','playback.js','shared.js','Chopin-Etude-Rhythms.html','chopin/chopin-mm.dxf',
           'chopin/recording.csv','chopin/guide.pdf','sources/pachelbel_sampler.json',
           'sources/minimal_example.json','sources/tine-sequence.txt']
 

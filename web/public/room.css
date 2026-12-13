@@ -140,3 +140,18 @@ body:has(dialog[open]){overflow:hidden}
 #discStatus{color:#ffe3b3;text-align:center}
 
 .access{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;color:#48645f;font-size:.9rem;padding-top:6px}.access a{padding:6px 0;text-underline-offset:.2em;font-weight:600;color:#115956}
+
+#sharePiece{border-top:1px solid #d5dcd6;margin-top:1rem;padding-top:.5rem}
+#sharePiece summary{cursor:pointer;font-weight:600;color:#115956;padding:.65rem 0}
+#sharePiece p{font-size:.94rem;line-height:1.5;margin:0 0 .7rem;color:#48645f}
+#sharePiece #shareTitle{font-weight:600;color:#163e40}
+#sharePiece button{color:white;background:#145657}
+#sharePiece button:hover{background:#0e4545}
+#linkResult:not([hidden]){display:flex;gap:8px;flex-wrap:wrap}
+#pieceURL{border:1px solid #becec9;border-radius:9px;min-width:0;flex:1 1 12rem;padding:9px}
+#sharePiece #linkStatus:not(:empty){margin:.6rem 0 0}
+body[data-collection="piece"] :is(#library,#browse),
+body[data-collection="piece"]:not(.ready) :is(main,footer,.credits){display:none}
+body[data-collection="piece"] .wrap{max-width:780px}
+body[data-collection="piece"] main.wrap{display:block}
+#sharedStatus{font-weight:600;opacity:1;padding:6px 0}
