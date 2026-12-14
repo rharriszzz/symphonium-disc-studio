@@ -268,7 +268,7 @@ test('lock during pending decode prevents a late start; playlist resumes and adv
 test('seek, comparison, repeat, startup margin and eight-second join',async()=>{
   const f=fixture()
   f.tap('play');await f.advance(1000)
-  assert.equal(f.nodes[0].when,.325)
+  assert.equal(f.nodes[0].when,.35)
   assert.equal(f.nodes[0].loopEnd,28)
   if(web)f.tap('repeat')
   else {f.el('repeat').checked=true;f.el('repeat').onchange()}
@@ -301,7 +301,7 @@ test('a hung decode times out and Play retries, even if the old decoder finishes
 
 test('unlock halfway through Hear the join keeps only the remaining preview',async()=>{
   const f=fixture()
-  f.tap('join');await f.advance(5025)
+  f.tap('join');await f.advance(5050)
   f.visible(false);f.visible(true)
   f.tap('play');await f.advance(100)
   const node=f.nodes.at(-1)
@@ -411,13 +411,13 @@ test('an animation gap and an audio clock jump are independent observations',asy
   f.tap('play');await f.advance(200)
   f.window.observe()
   await f.advance(220)
-  assert.match(diagnostics(f),/frame gaps >50 ms: 1 · longest: 175 ms · last at \+0.17 s\nClock differences >50 ms: 0/)
+  assert.match(diagnostics(f),/frame gaps >50 ms: 1 · longest: 150 ms · last at \+0.15 s\nClock differences >50 ms: 0/)
   f.contexts[0].from-=120
   await f.advance(400)
   assert.match(diagnostics(f),/Clock differences >50 ms: 1 · largest: 120 ms/)
   assert.equal(f.nodes.length,1)
   f.visible(false);await f.advance(8000);f.visible(true)
-  assert.match(diagnostics(f),/longest: 175 ms/)
+  assert.match(diagnostics(f),/longest: 150 ms/)
 })
 
 test('retry and source counts are separate and only five recent starts are kept',async()=>{
@@ -432,4 +432,52 @@ test('retry and source counts are separate and only five recent starts are kept'
   assert.match(report,/Source starts: 7 · automatic retries: 1/)
   assert.doesNotMatch(report,/#1 |#2 /)
   assert.equal(report.match(/#\d+ ·/g).length,5)
+})
+
+test('new output warms on audio time before any notes, cached replay needs only its usual clock check',async()=>{
+  const f=fixture()
+  f.tap('join')
+  assert.ok(f.contexts[0].resumeGesture)
+  f.contexts[0].frozen=.012
+  await f.advance(120)
+  assert.equal(f.nodes.length,0)
+  f.contexts[0].frozen=.051
+  await f.advance(10)
+  assert.equal(f.nodes[0].offset,24)
+  assert.equal(f.nodes[0].when,.051)
+  assert.equal(f.nodes[0].until-f.nodes[0].when,8)
+  delete f.contexts[0].frozen
+  f.tap('join');await f.advance(25)
+  assert.equal(f.nodes.length,2)
+  assert.equal(f.contexts.length,1)
+  assert.equal(f.loads,1)
+})
+
+test('an early Play waits for first paint, but a missing paint report cannot hold up audio indefinitely',async()=>{
+  for(const paints of [true,false]){
+    const f=fixture()
+    f.run('globalThis.PerformancePaintTiming=class {};performance.getEntriesByType=()=>[]')
+    f.tap('play')
+    await f.advance(150)
+    assert.equal(f.nodes.length,0)
+    if(paints)f.run('performance.getEntriesByType=()=>[{}]')
+    await f.advance(paints?25:250)
+    assert.equal(f.nodes.length,1)
+    assert.ok(f.contexts[0].resumeGesture)
+    assert.ok(Math.abs(f.nodes[0].when-(paints ? .475 : .675))<1e-6)
+  }
+})
+
+test('interruption during startup cancels old source even when first paint arrives later',async()=>{
+  const f=fixture()
+  f.run('globalThis.PerformancePaintTiming=class {};performance.getEntriesByType=()=>[]')
+  f.tap('play');await f.advance(120)
+  f.visible(false);f.visible(true)
+  f.run('performance.getEntriesByType=()=>[{}]')
+  await f.advance(600)
+  assert.equal(f.nodes.length,0)
+  f.tap('play');await f.advance(75)
+  assert.equal(f.nodes.length,1)
+  assert.equal(f.contexts.length,2)
+  assert.ok(f.contexts[1].resumeGesture)
 })

@@ -127,7 +127,7 @@ function createPlaybackLog() {
 
 function createPlayback({load, changed, ended}) {
   let ctx, source, pending, base = 0, position = 0, generation = 0
-  let looping = false
+  let readyAt = 0, looping = false
   let message = '', lastError = '', interruption = '', loading = 'Idle', decoding = 'Idle'
   let lastTime = 0, movedAt = 0, advanced = false, lastContext = '', clip = ''
   const log = createPlaybackLog()
@@ -225,6 +225,9 @@ function createPlayback({load, changed, ended}) {
     ctx = c
     generation++
     lastTime = c.currentTime
+    // Chrome on Windows can report an output glitch in the first few device
+    // callbacks. Count progress from context creation, including clip loading.
+    readyAt = lastTime + .050
     advanced = false
     movedAt = performance.now()
     c.onstatechange = () => {
@@ -252,10 +255,17 @@ function createPlayback({load, changed, ended}) {
 
   async function checkClock(c, signal) {
     const before = c.currentTime
+    // A very early Play can beat Chrome's first paint. Let the listener see
+    // the opening frame before starting the music. Resume already ran in the
+    // gesture. Never wait on a hidden page, missing paint API or late report.
+    const opening = generation === 1 && performance.now() < 650 &&
+      typeof PerformancePaintTiming !== 'undefined'
     for (let i = 0; i < 32 && !signal.aborted; i++) {
       await new Promise(resolve => setTimeout(resolve, 25))
       if (signal.aborted) return
-      if (c.state === 'running' && c.currentTime > before) {
+      if (c.state === 'running' && c.currentTime > before && c.currentTime >= readyAt) {
+        if (opening && !document.hidden && i < 14 && performance.now() < 650 &&
+            !performance.getEntriesByType('paint').length) continue
         sampleClock()
         return
       }
