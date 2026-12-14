@@ -1,11 +1,136 @@
 // Shared by the offline FLAC index and the hosted MP3 player. No autoplay on unlock.
 'use strict'
 
+// Keep only numeric observations and clip IDs in this tab. Counters can include
+// output startup and can arrive late. No observation drives playback recovery.
+function createPlaybackLog() {
+  let current, frameId, starts = 0, retries = 0, marked = ''
+  const recent = []
+  const ms = n => Number.isFinite(n) ? (1000*n).toFixed(1) + ' ms' : 'unavailable'
+  function read(obj, prop) {
+    try { return obj?.[prop] ?? undefined } catch { return undefined }
+  }
+  function counters(c) {
+    const stats = read(c, 'playbackStats') || read(c, 'playoutStats')
+    return {events:read(stats, 'underrunEvents'), duration:read(stats, 'underrunDuration')}
+  }
+  function delta(end, start = {events:0, duration:0}) {
+    if (!end || !start) return 'unavailable'
+    const count = end.events-start.events, duration = end.duration-start.duration
+    return (Number.isFinite(count) && count >= 0 ? count : 'unavailable') +
+      ' / ' + ms(duration >= 0 ? duration : undefined)
+  }
+  function frame() {
+    if (!current) return
+    const t = performance.now()
+    if (!document.hidden && current.frame != null) {
+      const gap = t-current.frame
+      current.maxFrame = Math.max(current.maxFrame, gap)
+      if (gap > 50) {
+        current.gaps++
+        current.lastGap = t-current.started
+      }
+    }
+    current.frame = document.hidden ? null : t
+    frameId = requestAnimationFrame(frame)
+  }
+  function visibility() {
+    if (current) current.frame = current.wall = null
+  }
+  function sample(c) {
+    const p = current
+    if (!p || !c) return
+    const t = performance.now(), clock = c.currentTime
+    const next = counters(c)
+    // This is an observation interval, not a timestamp for the sound.
+    if (next.events > p.end.events || next.duration > p.end.duration) {
+      p.lastIncrease = Math.max(0,p.elapsed).toFixed(2) + '–' +
+        Math.max(0,clock-p.when).toFixed(2) + ' s'
+    }
+    p.end = next
+    p.output = read(c, 'outputLatency')
+    p.elapsed = clock-p.when
+    if (!p.early && p.elapsed >= 2) {
+      p.early = p.end
+      p.split = p.elapsed
+    }
+    if (document.hidden) return
+    if (p.wall != null && t-p.wall >= 100) {
+      const drift = Math.abs((clock-p.clock)*1000 - (t-p.wall))
+      p.maxDrift = Math.max(p.maxDrift ?? 0, drift)
+      if (drift > 50) {
+        p.jumps++
+        p.lastJump = t-p.started
+      }
+    } else if (p.wall != null) return
+    p.wall = t
+    p.clock = clock
+  }
+  function start(c, {session, key, offset, when, requested, loaded, mode, retry}) {
+    const t = performance.now()
+    const initial = counters(c)
+    current = {
+      number:++starts, session, key, offset, when, loaded, mode, retry, started:t, rate:c.sampleRate,
+      setup:Math.round(t-requested), initial, end:initial, base:read(c, 'baseLatency'),
+      output:read(c, 'outputLatency'), elapsed:c.currentTime-when, gaps:0, jumps:0,
+      maxFrame:0, frame:t, wall:t, clock:c.currentTime, status:'playing'
+    }
+    recent.unshift(current)
+    if (recent.length > 5) recent.pop()
+    frameId = requestAnimationFrame(frame)
+  }
+  function finish(c, reason) {
+    if (!current) return
+    sample(c)
+    current.status = reason
+    current = null
+    cancelAnimationFrame(frameId)
+  }
+  function describe(p) {
+    const time = Math.max(0,p.elapsed).toFixed(2)
+    const observed = t => t == null ? '' : ' · last at +' + (t/1000).toFixed(2) + ' s'
+    const lines = [
+      '#' + p.number + ' · ' + p.key + ' · session ' + p.session + ' · ' + p.status +
+        (p.retry ? ' after retry' : '') + ' · ' + p.mode + ' · ' + p.rate + ' Hz',
+      p.loaded + ' · start in ' + p.setup + ' ms · offset ' + p.offset.toFixed(2) + ' s · elapsed ' + time + ' s',
+      'Underruns (events / time) at start: ' + delta(p.initial) + ' · added: ' + delta(p.end,p.initial),
+      'Latency (base / output): ' + ms(p.base) + ' / ' + ms(p.output),
+      'Visible frame gaps >50 ms: ' + p.gaps + ' · longest: ' + (p.maxFrame ? Math.round(p.maxFrame)+' ms' : '—') + observed(p.lastGap),
+      'Clock differences >50 ms: ' + p.jumps + ' · largest: ' + (p.maxDrift == null ? '—' : Math.round(p.maxDrift)+' ms') + observed(p.lastJump)
+    ]
+    if (p.early) lines.splice(3,0,'First ' + p.split.toFixed(2) + ' s: ' +
+      delta(p.early,p.initial) + ' · later: ' + delta(p.end,p.early))
+    if (p.lastIncrease) lines.push('Last counter increase observed at elapsed ' + p.lastIncrease)
+    return lines.join('\n')
+  }
+  function report(c) {
+    sample(c)
+    return [
+      'Source starts: ' + starts + ' · automatic retries: ' + retries,
+      'Session underruns (events / time): ' + (c ? delta(counters(c)) : '—'),
+      marked, recent.length ? 'Recent plays · newest first\n' + recent.map(describe).join('\n\n') : ''
+    ].filter(Boolean).join('\n\n')
+  }
+  function mark(c, position) {
+    if (!recent.length) return false
+    sample(c)
+    marked = 'Listener marked a skip · ' + new Date().toLocaleTimeString() +
+      (current ? ' · clip position ' + position.toFixed(2) + ' s' : ' · after playback') +
+      '\n' + describe(recent[0])
+    return true
+  }
+  function loop(enabled) {
+    if (current) current.mode = enabled ? 'repeat' : 'single'
+  }
+  return {start, sample, finish, visibility, report, mark, loop, retry() { retries++ }}
+}
+
 function createPlayback({load, changed, ended}) {
   let ctx, source, pending, base = 0, position = 0, generation = 0
   let looping = false
   let message = '', lastError = '', interruption = '', loading = 'Idle', decoding = 'Idle'
   let lastTime = 0, movedAt = 0, advanced = false, lastContext = '', clip = ''
+  const log = createPlaybackLog()
   const buffers = new Map()
   const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
@@ -16,7 +141,8 @@ function createPlayback({load, changed, ended}) {
 
   // A cancelled decode cannot be stopped by Web Audio. Never let its completion
   // publish a buffer, change the UI or end a newer source.
-  function stop() {
+  function stop(reason = 'paused') {
+    log.finish(ctx, reason)
     position = now()
     if (pending) {
       if (loading === 'Loading') loading = 'Cancelled'
@@ -50,7 +176,7 @@ function createPlayback({load, changed, ended}) {
     if (!ctx) return
     const active = source || pending
     interruption = new Date().toLocaleTimeString() + ' · ' + reason + ' · ' + ctx.state
-    stop()
+    stop(reason)
     retire()
     if (active) message = 'Audio paused. Tap Play to continue from here.'
     changed()
@@ -69,6 +195,7 @@ function createPlayback({load, changed, ended}) {
   // A running context can lose its output route when iOS locks. Retire it
   // even if its clock still ticks. Leave healthy desktop background tabs alone.
   function visibility() {
+    log.visibility()
     if (!ctx) return
     if (appleMobile) interrupt(document.hidden ? 'Page hidden' : 'Returned to page')
     else if (!document.hidden && (ctx.state !== 'running' || sampleClock())) interrupt('Returned to page')
@@ -82,6 +209,7 @@ function createPlayback({load, changed, ended}) {
   function monitor() {
     if (!ctx || document.hidden) return
     const stalled = sampleClock()
+    log.sample(ctx)
     if (source && (ctx.state !== 'running' || stalled)) {
       if (stalled) lastError = clip + ' · Audio clock stopped during playback'
       interrupt(stalled ? 'Clock stopped' : 'Audio interrupted')
@@ -165,11 +293,13 @@ function createPlayback({load, changed, ended}) {
   }
 
   async function play({key, offset, duration, loop, join, startDelay=0}) {
-    stop()
+    const requested = performance.now()
+    stop('replaced')
     clip = key
     position = offset
     looping = loop
     for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt) log.retry()
       const job = pending = new AbortController()
       const signal = job.signal
       message = attempt ? 'Restarting audio…' : 'Starting audio…'
@@ -192,6 +322,7 @@ function createPlayback({load, changed, ended}) {
         node.loop = join || looping
         node.onended = () => {
           if (source !== node) return
+          log.finish(c, 'ended')
           node.disconnect()
           source = null
           position = 0
@@ -202,6 +333,8 @@ function createPlayback({load, changed, ended}) {
         base = when - offset
         node.start(when, offset)
         if (join) node.stop(when + (offset >= duration - 4 ? duration - offset + 4 : 4 - offset))
+        log.start(c, {session:generation, key, offset, when, requested, loaded:loading,
+          mode:join ? 'join' : looping ? 'repeat' : 'single', retry:attempt})
         pending = null
         message = ''
         changed()
@@ -239,16 +372,22 @@ function createPlayback({load, changed, ended}) {
       'Page: ' + document.visibilityState,
       'Last interruption: ' + (interruption || 'None'),
       'Previous context: ' + (lastContext || 'None'),
-      'Last error: ' + (lastError || 'None')
+      'Last error: ' + (lastError || 'None'),
+      log.report(ctx)
     ].join('\n')
   }
 
   return {
     play, now, report,
+    markSkip() { return log.mark(ctx, now()) },
     pause: stop,
-    reset() { stop(); retire() },
+    reset() { stop('reset'); retire() },
     seek(t) { position = t },
-    loop(enabled) { looping = enabled; if (source) source.loop = enabled },
+    loop(enabled) {
+      looping = enabled
+      if (source) source.loop = enabled
+      log.loop(enabled)
+    },
     get active() { return !!(source || pending) },
     get playing() { return !!source },
     get busy() { return !!pending },
@@ -259,6 +398,8 @@ function createPlayback({load, changed, ended}) {
 // No telemetry. The listener chooses whether to share the report.
 function installAudioDiagnostics(audio, key, restart) {
   const panel = document.getElementById('audioDiagnostics')
+  const summary = panel.querySelector?.('summary')
+  if (summary) summary.textContent = 'Audio diagnostics · Heard a skip?'
   const output = document.createElement('pre')
   const copy = document.createElement('button')
   const reset = document.createElement('button')
@@ -266,10 +407,19 @@ function installAudioDiagnostics(audio, key, restart) {
   notice.setAttribute('role', 'status')
   copy.textContent = 'Copy report'
   reset.textContent = 'Reset audio and play'
-  panel.append(output, copy, reset, notice)
+  const mark = document.createElement('button')
+  const hint = document.createElement('p')
+  mark.textContent = 'I heard a skip'
+  hint.textContent = 'Nothing is sent automatically. Copy the report before reloading. It includes your latest mark and five recent plays. Startup counts can include silence. Late frames can affect the picture alone.'
+  panel.append(mark, copy, reset, notice, hint, output)
+  mark.onclick = () => {
+    notice.textContent = audio.markSkip() ? 'Marked. You can replay before copying the report.' : 'Play a clip first.'
+    refresh()
+  }
   function refresh() {
     if (panel.open && !output.contains(window.getSelection()?.anchorNode)) {
-      output.textContent = audio.report(key())
+      const report = audio.report(key())
+      if (output.textContent !== report) output.textContent = report
     }
   }
   panel.ontoggle = refresh

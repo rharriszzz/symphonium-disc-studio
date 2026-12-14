@@ -346,3 +346,104 @@ if(web)test('sign-in keeps bookmarks but never forwards an arbitrary destination
   assert.equal(destination(f),'/?track=second')
   assert.doesNotMatch(f.el('accessNote').textContent,/outside/)
 })
+
+const diagnostics = f => f.run('audio.report(id())')
+const diagnosticButton = (f,label) => f.el('audioDiagnostics').children.find(e=>e.textContent===label)
+
+test('counter deltas distinguish startup, later changes, idle time and cached replay',async()=>{
+  const f=fixture()
+  f.tap('play')
+  const c=f.contexts[0]
+  const stats=c.playbackStats={underrunEvents:1,underrunDuration:.009}
+  c.baseLatency=.004
+  c.outputLatency=.012
+  await f.advance(800)
+  stats.underrunEvents++
+  stats.underrunDuration+=.007
+  await f.advance(3000)
+  stats.underrunEvents++
+  stats.underrunDuration+=.010
+  await f.advance(400)
+  f.tap('play')
+  stats.underrunEvents++
+  stats.underrunDuration+=.002
+  f.tap('play')
+  await f.advance(100)
+  const report=diagnostics(f)
+  assert.match(report,/Session underruns .*: 4 \/ 28.0 ms/)
+  assert.match(report,/at start: 1 \/ 9.0 ms · added: 2 \/ 17.0 ms/)
+  assert.match(report,/First 2\.\d+ s: 1 \/ 7.0 ms · later: 1 \/ 10.0 ms/)
+  assert.match(report,/Last counter increase observed/)
+  assert.match(report,/Latency .*: 4.0 ms \/ 12.0 ms/)
+  assert.match(report,/Cached .*\nUnderruns .*at start: 4 \/ 28.0 ms · added: 0 \/ 0.0 ms/)
+  assert.equal(f.contexts.length,1)
+  assert.equal(f.nodes.length,2)
+})
+
+test('skip report freezes before reset, survives queue changes and copies without URLs',async()=>{
+  const f=fixture()
+  const mark=diagnosticButton(f,'I heard a skip')
+  f.tap(mark)
+  assert.doesNotMatch(diagnostics(f),/Listener marked/)
+  f.tap('play')
+  f.contexts[0].playoutStats={underrunEvents:0,underrunDuration:0}
+  await f.advance(900)
+  f.tap(mark)
+  const snapshot=diagnostics(f).split('Listener marked')[1].split('Recent plays')[0]
+  assert.match(snapshot,/clip position .*#1 · delayed · session 1 · playing/s)
+  assert.equal(f.nodes.length,1)
+  f.contexts[0].playoutStats.underrunEvents=9
+  f.tap(diagnosticButton(f,'Reset audio and play'))
+  await f.advance(100)
+  f.tap('queue');await f.advance(100)
+  f.nodes.at(-1).onended();await f.advance(100)
+  f.run("navigator.clipboard={writeText:async text=>window.copied=text}")
+  f.tap(diagnosticButton(f,'Copy report'))
+  const copy=f.window.copied
+  assert.ok(copy.includes(snapshot))
+  assert.match(copy,/#4 · second · session 2/)
+  assert.doesNotMatch(copy,/https?:\/\//)
+})
+
+test('unsupported or blocked device counters never prevent playback or pretend zero',async()=>{
+  const f=fixture()
+  f.tap('play')
+  for(const key of ['playbackStats','playoutStats','outputLatency','baseLatency'])
+    Object.defineProperty(f.contexts[0],key,{get(){throw Error('unavailable')}})
+  await f.advance(3100)
+  assert.match(diagnostics(f),/added: unavailable \/ unavailable/)
+  assert.match(diagnostics(f),/Latency .*: unavailable \/ unavailable/)
+  assert.ok(f.run('audio.playing'))
+  f.nodes[0].onended()
+  f.tap(diagnosticButton(f,'I heard a skip'))
+  assert.match(diagnostics(f),/after playback\n#1 · delayed · session 1 · ended/)
+})
+
+test('an animation gap and an audio clock jump are independent observations',async()=>{
+  const f=fixture()
+  f.run('requestAnimationFrame = fn => { if(fn.name==="frame") window.observe=fn }')
+  f.tap('play');await f.advance(200)
+  f.window.observe()
+  await f.advance(220)
+  assert.match(diagnostics(f),/frame gaps >50 ms: 1 · longest: 175 ms · last at \+0.17 s\nClock differences >50 ms: 0/)
+  f.contexts[0].from-=120
+  await f.advance(400)
+  assert.match(diagnostics(f),/Clock differences >50 ms: 1 · largest: 120 ms/)
+  assert.equal(f.nodes.length,1)
+  f.visible(false);await f.advance(8000);f.visible(true)
+  assert.match(diagnostics(f),/longest: 175 ms/)
+})
+
+test('retry and source counts are separate and only five recent starts are kept',async()=>{
+  const f=fixture([{freeze:true}])
+  f.tap('play');await f.advance(1200)
+  assert.match(diagnostics(f),/session 2 · playing after retry/)
+  for(let i=0;i<6;i++){
+    f.run('audio.play({key:id(),offset:1,duration:28})')
+    await f.advance(100)
+  }
+  const report=diagnostics(f)
+  assert.match(report,/Source starts: 7 · automatic retries: 1/)
+  assert.doesNotMatch(report,/#1 |#2 /)
+  assert.equal(report.match(/#\d+ ·/g).length,5)
+})
