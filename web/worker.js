@@ -39,11 +39,42 @@ const documents = {
 }
 
 async function memberFile(env,name){
-  return env.BUCKET.get('editions/'+env.ROOM_LIBRARY+'/'+name)
+  const stored=await env.BUCKET.get('editions/'+env.ROOM_LIBRARY+'/'+name)
+  if(!stored || !['catalog.js','discs.js'].includes(name))return stored
+  // A public addition can ship without rewriting a private snapshot. Apply
+  // the identical view to the member player and newly issued piece links.
+  const raw=await stored.text()
+  const missing=Object.entries(supplements).filter(([key,{previous}])=>
+    !raw.includes(JSON.stringify(key)) && raw.includes(JSON.stringify(previous)))
+  if(!missing.length)return new Response(raw)
+  const source=edition['/'+name][1]
+  if(name==='discs.js'){
+    const prefix='const discs = '
+    const data=JSON.parse(raw.slice(prefix.length))
+    const {layouts}=JSON.parse(source.slice(prefix.length))
+    for(const [key,{previous}] of missing){
+      if(data.layouts[previous])data.layouts[key]=layouts[key]
+    }
+    return new Response(prefix+JSON.stringify(data))
+  }
+  const prefix='const pieces = ', divider='\nconst durations = '
+  const unpack=text=>text.slice(prefix.length).split(divider).map(v=>JSON.parse(v))
+  const [pieces,times]=unpack(raw)
+  const [published,durations]=unpack(source)
+  for(const [key,{previous}] of missing){
+    const piece=pieces.find(p=>p.tracks[0]?.k===previous)
+    const track=published.find(p=>p.tracks[0]?.k===key)?.tracks[0]
+    if(!piece || !track)continue
+    piece.tracks.unshift(track)
+    times[key]=durations[key]
+  }
+  return new Response(prefix+JSON.stringify(pieces)+divider+JSON.stringify(times))
 }
 
 async function audio(env,hash,head){
   if(!digest.test(hash)) return unavailable()
+  const extra=Object.values(supplements).find(s=>s.digest===hash)
+  if(extra)return response(head ? null : Uint8Array.from(atob(extra.audio),c=>c.charCodeAt(0)), 'audio/mpeg',200,head)
   const file=await env.BUCKET.get('mp3/'+hash)
   return file ? response(file.body,'audio/mpeg',200,head) : unavailable()
 }

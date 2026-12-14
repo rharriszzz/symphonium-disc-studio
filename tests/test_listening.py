@@ -21,8 +21,8 @@ class ListeningTests(unittest.TestCase):
         # Some Chopin versions share a piano take. The repeat test also shares its disc.
         self.assertEqual({k: n for k, n in Counter(keys).items() if n > 1},
                          {'op10-repeats': 2, '2p': 4, '13p': 3, '17p': 2, '19p': 3,
-                          **{str(n)+'p': 2 for n in [4, 6, *[21,23,25,27,29,31,33,37,39]]},
-                          'vision5p': 2, 'vision6p': 2})
+                          **{str(n)+'p': 2 for n in [4, 6, *[23,25,27,29,31,33,37,39]]},
+                          '21p': 3, 'vision5p': 2, 'vision6p': 2})
         keys = set(keys)
         self.assertCountEqual(keys, durations.keys())
         self.assertCountEqual(keys, [f.stem for f in (LIBRARY / 'clips').glob('*.js')])

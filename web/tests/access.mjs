@@ -234,3 +234,47 @@ test('each piece exposes exactly its own arrangements, comparisons, layouts and 
       assert.equal((await request(path,link)).status,404)
   }
 })
+
+test('a prior member edition gets the sparse prelude even without a new storage upload',async()=>{
+  const key='prelude17-clear', previous='rhythm-prelude17'
+  const path='/audio/'+key+'.mp3', bytes=readFileSync('public'+path)
+  const data=JSON.parse(read('public/discs.js').slice('const discs = '.length))
+  const layout=data.layouts[key]
+  assert.equal(layout.holes.length,104)
+  assert.equal(layout.collisions.length,0)
+  delete data.layouts[key]
+  const list=JSON.parse(read('public/catalog.js').slice('const pieces = '.length).split('\nconst durations = ')[0])
+  const prelude=list.find(p=>p.tracks[0].k===key)
+  assert.equal(prelude.tracks[0].pianoKey,'21p')
+  const old=structuredClone(prelude)
+  old.tracks.shift()
+  assert.equal(old.tracks[0].k,previous)
+  const times={...clips}
+  delete times[key]
+  const version='c'.repeat(64)
+  const store=makeStore()
+  const prior={...store,ROOM_LIBRARY:version}
+  const base='editions/'+version+'/'
+  storage.set(base+'catalog.js',Buffer.from('const pieces = '+JSON.stringify([old])+'\nconst durations = '+JSON.stringify(times)))
+  storage.set(base+'discs.js',Buffer.from('const discs = '+JSON.stringify(data)))
+  storage.set(base+'audio.json',Buffer.from('{}'))
+  prior.BUCKET.get=k=>k==='mp3/'+hash(bytes) ? null : env.BUCKET.get(k)
+  for(const auth of [{},owner]){
+    const r=await request(path,auth,'GET',prior)
+    assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(bytes))
+  }
+  const updated=await (await request('/members/catalog.js',owner,'GET',prior)).text()
+  const [songs,clock]=updated.slice('const pieces = '.length).split('\nconst durations = ').map(v=>JSON.parse(v))
+  assert.deepEqual(songs,[prelude])
+  assert.equal(clock[key],clips[key])
+  const geometry=await (await request('/members/discs.js',owner,'GET',prior)).text()
+  assert.deepEqual(JSON.parse(geometry.slice('const discs = '.length)).layouts[key],layout)
+  const result=await request(endpoint(prelude),publishing,'POST',prior)
+  assert.equal(result.status,200)
+  const link={'X-Piece-Link':(await result.text()).split('#')[1]}
+  const shared=await (await request('/shared/piece',link,'GET',prior)).json()
+  assert.deepEqual(shared.piece.tracks,prelude.tracks)
+  assert.deepEqual(shared.discs.layouts[key],layout)
+  const audio=await request('/shared'+path,link,'GET',prior)
+  assert.equal(hash(Buffer.from(await audio.arrayBuffer())),hash(bytes))
+})

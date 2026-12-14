@@ -540,6 +540,28 @@
     "flac_wrapper_sha256": "76e4102f72709b2bec99215ca56258fb32b0d67d71b0cee73ca8a2306524ccbb"
   },
   {
+    "clip": "prelude17-clear",
+    "composer": "Frédéric Chopin",
+    "work": "Prelude No. 17 in A♭ major",
+    "version": "Melody with sparse bass",
+    "source": "Knute Snortum © 2023 · Chopin Op. 28 v0.2, bars 3–18, transposed from A♭ to C and reduced to 54 melody and 50 supporting notes.",
+    "links": [
+      [
+        "Score · Knute Snortum · Op. 28 No. 17",
+        "https://github.com/ksnortum/chopin-opus-28/releases/download/v0.2/prelude-op28-no17-stand-alone.pdf"
+      ],
+      [
+        "Source MIDI",
+        "https://github.com/ksnortum/chopin-opus-28/releases/download/v0.2/prelude-op28-no17.midi"
+      ]
+    ],
+    "changes": "Measures 3–18 in C. The melody enters alone except on downbeats. The bass keeps the pulse under held notes. All 96 eighth-note pulses remain. At the end of measure 17 the short C rings over a low C on the downbeat of 18.",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "duration": 28.126,
+    "midi_sha256": "e15bb4e80bfa401e6e38c41ba01fe2f7ed21ceee80f449a1c58e7be661ac8c56",
+    "flac_wrapper_sha256": "7bde4db6d81164856c8c95a8f9cb0ce2dc32ca7f68d4c113ff7914e7ff4332fe"
+  },
+  {
     "clip": "rhythm-prelude17",
     "composer": "Frédéric Chopin",
     "work": "Prelude No. 17 in A♭ major",

@@ -14,7 +14,8 @@ import xml.etree.ElementTree as ET
 SCORES = {
     'op10': {'op10-repeats':'restored', '2':'compact', '4':'opening', '6':'brisk'},
     'etudes': {'15':'2'},
-    'chopin': dict(zip(map(str,range(21,40,2)), '17 13 7 15 23 6 21 86 1 11'.split())),
+    'chopin': {'prelude17-clear':'prelude17-clear',
+               **dict(zip(map(str,range(21,40,2)), '17 13 7 15 23 6 21 86 1 11'.split()))},
     'second-phrases':{'61':'answer','62':'gentle','64':'espressivo','68':'even',
                       '69':'air','70':'written','79':'six','80':'four','81':'quiet'},
     'favorites2':{'60':'brull','71':'violin','72':'dvorak','76':'scriabin',

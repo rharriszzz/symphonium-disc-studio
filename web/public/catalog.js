@@ -238,6 +238,15 @@ const pieces = [
     "star": false,
     "tracks": [
       {
+        "k": "prelude17-clear",
+        "title": "Melody with sparse bass",
+        "kind": "Music box",
+        "comparison": true,
+        "pianoKey": "21p",
+        "body": "Measures 3–18 in C. The melody enters alone except on downbeats. The bass keeps the pulse under held notes. All 96 eighth-note pulses remain. At the end of measure 17 the short C rings over a low C on the downbeat of 18.",
+        "spec": "104 plucks · 0.30 mm minimum gap · reset untested"
+      },
+      {
         "k": "rhythm-prelude17",
         "title": "All 96 left-hand pulses",
         "body": "The accompaniment continues under the long notes. Listen near 0:26 for the missing half beat in bar 17. The disc keeps all 90 right-hand and 96 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys.",
@@ -1255,5 +1264,6 @@ const durations = {
   "rhythm-franckp": 28.126,
   "rhythm-franck": 28.126,
   "rhythm-franck-threep": 28.126,
-  "rhythm-franck-three": 28.126
+  "rhythm-franck-three": 28.126,
+  "prelude17-clear": 28.126
 }

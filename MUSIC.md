@@ -254,6 +254,17 @@ Historical music or original exercise. The project reserves any rights it holds 
 
 - Score · Friedman edition · Étude No. 3 · https://s9.imslp.org/files/imglnks/usimg/4/4a/IMSLP700036-PMLP02634-Chopin_3_Nouvelles_Etudes_Friedman_1915_with_Preparatory_Studies.pdf#page=11
 
+## Frédéric Chopin · Prelude No. 17 in A♭ major · Melody with sparse bass (prelude17-clear)
+
+Knute Snortum © 2023 · Chopin Op. 28 v0.2, bars 3–18, transposed from A♭ to C and reduced to 54 melody and 50 supporting notes. Measures 3–18 in C. The melody enters alone except on downbeats. The bass keeps the pulse under held notes. All 96 eighth-note pulses remain. At the end of measure 17 the short C rings over a low C on the downbeat of 18.
+
+https://creativecommons.org/licenses/by-sa/4.0/
+
+- Score · Knute Snortum · Op. 28 No. 17 · https://github.com/ksnortum/chopin-opus-28/releases/download/v0.2/prelude-op28-no17-stand-alone.pdf
+- Source MIDI · https://github.com/ksnortum/chopin-opus-28/releases/download/v0.2/prelude-op28-no17.midi
+
+MIDI SHA-256 `e15bb4e80bfa401e6e38c41ba01fe2f7ed21ceee80f449a1c58e7be661ac8c56`
+
 ## Frédéric Chopin · Prelude No. 17 in A♭ major · All 96 left-hand pulses (rhythm-prelude17)
 
 Knute Snortum © 2023 · Chopin Op. 28 v0.2, score and MIDI, transposed and reduced. The accompaniment continues under the long notes. Listen near 0:26 for the missing half beat in bar 17. The disc keeps all 90 right-hand and 96 left-hand attacks, counting chords once. Chords are reduced and registers change. Chromatic notes move to neighboring white keys.

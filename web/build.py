@@ -15,6 +15,11 @@ SHARED = ['MUSIC.md','rights.json','LICENSE.txt','piano-keys.json','index.html',
           'sources/minimal_example.json','sources/tine-sequence.txt']
 
 
+# This public take was released after the last storage snapshot. Keep it
+# available by digest for existing links until the MP3 is provisioned in R2.
+SUPPLEMENTS = {'prelude17-clear': 'rhythm-prelude17'}
+
+
 def public_files():
     root = Path('public')
     clips = set(json.loads(Path('clips.json').read_text()))
@@ -46,7 +51,15 @@ def main():
     if len(sys.argv) != 1 or Path('library').exists():
         raise SystemExit('Build from a public-only directory with no library or arguments')
     edition = public_files()
-    worker = Path('worker.js').read_text()
+    supplements = {}
+    for key, previous in SUPPLEMENTS.items():
+        name = 'audio/'+key+'.mp3'
+        audio = (Path('public') / name).read_bytes()
+        digest = edition['/'+name][1]
+        assert hashlib.sha256(audio).hexdigest() == digest
+        supplements[key] = dict(previous=previous, digest=digest,
+                                audio=base64.b64encode(audio).decode())
+    worker = 'const supplements='+json.dumps(supplements)+'\n'+Path('worker.js').read_text()
     dest = Path('dist')
     (dest/'server').mkdir(parents=True,exist_ok=True)
     (dest/'.openai').mkdir(exist_ok=True)
