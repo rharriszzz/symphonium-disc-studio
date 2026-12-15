@@ -16,7 +16,7 @@ MATPLOTLIB = importlib.util.find_spec("matplotlib") is not None
 @unittest.skipUnless(MATPLOTLIB, "optional print dependencies unavailable")
 class PdfLabelTests(unittest.TestCase):
     def test_pdf_is_exactly_one_us_letter_page(self):
-        pdf = build_label_sheet_pdf("PACHELBEL", "Sampler", calibration=True)
+        pdf = build_label_sheet_pdf("FAURÉ", "Pavane", calibration=True)
         self.assertTrue(pdf.startswith(b"%PDF-"))
         match = re.search(rb"/MediaBox\s*\[([^]]+)\]", pdf)
         self.assertIsNotNone(match)

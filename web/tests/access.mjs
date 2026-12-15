@@ -124,10 +124,9 @@ test('local source links and credits work without a repository login',async()=>{
     const doc=await (await request('/'+file)).text()
     assert.doesNotMatch(doc,/github\.com\/rharriszzz\//)
     const local=new Set(doc.match(/\/sources\/[a-z_.-]+/g))
-    assert.equal(local.size,3)
+    assert.deepEqual(local,new Set(['/sources/minimal_example.json','/sources/tine-sequence.txt']))
     for(const path of local)urls.add(path)
   }
-  assert.equal(urls.size,3)
   for(const path of urls){
     const r=await request(path)
     assert.equal(r.status,200)
@@ -277,4 +276,34 @@ test('a prior member edition gets the sparse prelude even without a new storage 
   assert.deepEqual(shared.discs.layouts[key],layout)
   const audio=await request('/shared'+path,link,'GET',prior)
   assert.equal(hash(Buffer.from(await audio.arrayBuffer())),hash(bytes))
+})
+
+test('older member catalogs retain only the other arrangement when the sampler is retired',async()=>{
+  const prior={...makeStore(),ROOM_LIBRARY:'d'.repeat(64)}
+  const base='editions/'+prior.ROOM_LIBRARY+'/'
+  const track={k:'54',title:'Existing arrangement'}
+  const withdrawn=[{k:'sampler'},{k:'sampler_3_turns'}]
+  const item={group:'Demo',tag:'Several versions',tracks:[track,...withdrawn]}
+  const old=[item,{group:'Demo',tracks:withdrawn}]
+  const times={'54':clips['54'],sampler:28,sampler_3_turns:84}
+  const layouts={'54':{holes:[]},sampler:{},sampler_3_turns:{}}
+  storage.set(base+'catalog.js',Buffer.from('const pieces = '+JSON.stringify(old)+'\nconst durations = '+JSON.stringify(times)))
+  storage.set(base+'discs.js',Buffer.from('const discs = '+JSON.stringify({layouts})))
+  storage.set(base+'audio.json',Buffer.from('{}'))
+  const fetchText=async path=>(await request(path,owner,'GET',prior)).text()
+  const catalog=await fetchText('/members/catalog.js')
+  const [pieces,clock]=catalog.slice('const pieces = '.length).split('\nconst durations = ').map(v=>JSON.parse(v))
+  assert.deepEqual(pieces,[{...item,tag:track.title,tracks:[track]}])
+  assert.deepEqual(clock,{'54':clips['54']})
+  const discs=await fetchText('/members/discs.js')
+  assert.deepEqual(JSON.parse(discs.slice('const discs = '.length)).layouts,{'54':layouts['54']})
+  for(const auth of [{},owner]){
+    for(const path of ['/audio/sampler.mp3','/audio/sampler_3_turns.mp3','/sources/pachelbel_sampler.json'])
+      assert.equal((await request(path,auth,'GET',prior)).status,404)
+  }
+  const result=await request(endpoint(item),publishing,'POST',prior)
+  assert.equal(result.status,200)
+  const link={'X-Piece-Link':(await result.text()).split('#')[1]}
+  const shared=await (await request('/shared/piece',link,'GET',prior)).json()
+  assert.deepEqual(shared.piece.tracks,[track])
 })

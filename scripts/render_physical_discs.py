@@ -117,7 +117,6 @@ def main():
             scale = duration / playing_time
             events = [dict(e, time_seconds=e['time_seconds'] * scale) for e in score['events']]
             mixes[path.stem + '_source_tempo'] = mix_score(events, round((duration + rest) * RATE), bank)
-    mixes['pachelbel_sampler_3_turns'] = np.tile(mixes['pachelbel_sampler'],3)
     sequence = [dict(track=i+1,time_seconds=.1+1.4*i) for i in range(len(notes))]
     mixes['all_20_tines'] = mix_score(sequence,round(1.4*(len(notes)-1)*RATE)+len(bank[-1]),bank)
     # Reference level measured on the original calibration render. Keep it

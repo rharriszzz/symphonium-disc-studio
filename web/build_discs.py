@@ -43,9 +43,7 @@ def scores(project, geo, active):
         layouts[key] = full
         layouts[f'pav{bar}'] = [e for e in full if e['voice']=='theme']
 
-    for key,name in [('sampler','pachelbel_sampler'),('minimal_example','minimal_example')]:
-        layouts[key] = read(project/'examples'/(name+'.json'))['events']
-    layouts['sampler_3_turns'] = layouts['sampler']
+    layouts['minimal_example'] = read(project/'examples/minimal_example.json')['events']
     for key, ev in layouts.items():
         yield key, ev, geo['timing']['measured_revolution_seconds']
     # A listening trial can specify a different motor speed. The same turn
@@ -148,7 +146,7 @@ def main():
     for key, ev, turn in scores(args.project,geo,active):
         if key not in active:
             continue
-        assert abs(durations[key]-turn*(3 if key=='sampler_3_turns' else 1))<.00001, key
+        assert abs(durations[key]-turn)<.00001, key
         layouts[key] = encode(ev,geo,turn)
         if turn != data['turn']:
             layouts[key]['turn'] = turn

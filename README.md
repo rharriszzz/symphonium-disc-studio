@@ -2,7 +2,7 @@
 
 Design and audition interchangeable discs for the 20-note Mr. Christmas Holiday Symphonium. An independent project. All dimensions and repeat limits are experimental.
 
-[Listen in the Symphonium Listening Room](https://symphonium-listening-room.rharriszzz.chatgpt.site/) to hear 24 pieces and three mechanism tests. Choose a version, compare the music box with a modeled piano where available, or select a disc to inspect its holes.
+[Listen in the Symphonium Listening Room](https://symphonium-listening-room.rharriszzz.chatgpt.site/) to hear 23 pieces and three mechanism tests. Choose a version, compare the music box with a modeled piano where available, or select a disc to inspect its holes.
 
 ## Licensing
 

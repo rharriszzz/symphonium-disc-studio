@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from symphonium_disc_maker.geometry import load_geometry, track_radius
-from symphonium_disc_maker.arrangement import load_arrangement, normalize_arrangement
+from symphonium_disc_maker.arrangement import normalize_arrangement
 from symphonium_disc_maker.svg import build_svg
 from symphonium_disc_maker.dxf import build_dxf
 
@@ -52,12 +52,11 @@ class OutputTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.g = load_geometry(ROOT / "geometry.json")
-        cls.a = normalize_arrangement(
-            load_arrangement(ROOT / "examples" / "pachelbel_sampler.json"),
-            cls.g
-        )
+        turn = cls.g["timing"]["measured_revolution_seconds"]
+        scale = [{"track": i + 1, "time_seconds": i * turn / 20} for i in range(20)]
+        cls.a = normalize_arrangement({"events": scale}, cls.g)
 
-    def test_pachelbel_has_20_attacks(self):
+    def test_scale_has_20_attacks(self):
         self.assertEqual(len(self.a["events"]), 20)
 
     def test_svg_contains_20_note_circles_plus_geometry(self):
@@ -123,7 +122,7 @@ class OutputTests(unittest.TestCase):
                 self.assertAlmostEqual(x * 25.4, float(line[10]), delta=0.00002)
                 self.assertAlmostEqual(y * 25.4, float(line[20]), delta=0.00002)
 
-    def test_sampler_releases_are_spaced_18_degrees_including_wrap(self):
+    def test_scale_releases_are_spaced_18_degrees_including_wrap(self):
         circles = [entity for entity in dxf_entities(build_dxf(self.a, self.g))
                    if entity[0] == "CIRCLE"]
         self.assertEqual(len(circles), 22)

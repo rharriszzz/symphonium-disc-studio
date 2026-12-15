@@ -28,9 +28,9 @@ Run these commands from the repository root. All three sheets share the same
 Long lines use a smaller font; inspect them before printing.
 
 ```bash
-PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title PACHELBEL --subtitle "Canon sampler" --mode combined -o output/pachelbel_labels.svg
-PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title PACHELBEL --subtitle "Canon sampler" --mode print -o output/pachelbel_labels_print.svg
-PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title PACHELBEL --subtitle "Canon sampler" --mode cut -o output/pachelbel_labels_cut.svg
+PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title FAURÉ --subtitle "Pavane" --mode combined -o output/pavane_labels.svg
+PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title FAURÉ --subtitle "Pavane" --mode print -o output/pavane_labels_print.svg
+PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title FAURÉ --subtitle "Pavane" --mode cut -o output/pavane_labels_cut.svg
 ```
 
 - **Combined** contains the artwork and circles for inspecting the layout or
@@ -44,8 +44,8 @@ output filename:
 
 ```bash
 pip install -e '.[print]'
-PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title PACHELBEL --subtitle "20-tine sampler" --calibration -o output/label_fit_test.pdf
-PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title PACHELBEL --subtitle "20-tine sampler" --mode print -o output/labels_print.pdf
+PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title FAURÉ --subtitle "Pavane" --calibration -o output/label_fit_test.pdf
+PYTHONPATH=src python3 -m symphonium_disc_maker.cli labels --title FAURÉ --subtitle "Pavane" --mode print -o output/labels_print.pdf
 ```
 
 PDF and SVG share the same layout calculations and physical dimensions.

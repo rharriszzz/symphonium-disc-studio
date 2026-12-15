@@ -11,7 +11,6 @@ DISC_CHANGES = {'0','8','10','63','65'}
 ARCHIVED_COMPARISONS = set()
 NOTES = {
     '12': 'The opening in E major at the printed tempo of 100 eighth notes per minute. The Piano button on each music-box version follows that arrangement’s tempo.',
-    'sampler_3_turns': 'The same sampler disc turns three times. Each tine sounds once per revolution.',
     'all_20_tines': 'One strike per tine, from C4 to A6, spaced 1.4 seconds apart. After one turn the diagram stops while the last note rings out. The top tine plays at 1,793.25 Hz, the median measured on three original discs.',
 }
 

@@ -1740,42 +1740,6 @@
     "flac_wrapper_sha256": "de2ff8ce692f2932b0a13ae78f0f19219d0656134d22894f7cf5d41c62044018"
   },
   {
-    "clip": "sampler",
-    "composer": "Johann Pachelbel",
-    "work": "Canon in D",
-    "version": "Sampler",
-    "source": "Original 20-note exercise on the Canon ground, with a three-turn comparison.",
-    "links": [
-      [
-        "Original 20-tine ground pattern",
-        "https://symphonium-listening-room.rharriszzz.chatgpt.site/sources/pachelbel_sampler.json"
-      ]
-    ],
-    "changes": "One strike on each of the twenty tines per turn.",
-    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
-    "duration": 28.126,
-    "midi_sha256": null,
-    "flac_wrapper_sha256": "beae9294c10ab277f21d803829bbbd46d8320e23572ed37f0d460de54869f030"
-  },
-  {
-    "clip": "sampler_3_turns",
-    "composer": "Johann Pachelbel",
-    "work": "Canon in D",
-    "version": "Sampler · three turns",
-    "source": "Original 20-note exercise on the Canon ground, with a three-turn comparison.",
-    "links": [
-      [
-        "Original 20-tine ground pattern",
-        "https://symphonium-listening-room.rharriszzz.chatgpt.site/sources/pachelbel_sampler.json"
-      ]
-    ],
-    "changes": "One strike on each of the twenty tines per turn.",
-    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
-    "duration": 84.378,
-    "midi_sha256": null,
-    "flac_wrapper_sha256": "6a84002c602fa4b8972ca29b2e7f7846fb826125b9a4f6d57a7cff24536aa15f"
-  },
-  {
     "clip": "vision1",
     "composer": "Sergei Prokofiev",
     "work": "Visions fugitives No. 1",

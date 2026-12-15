@@ -24,6 +24,7 @@ class ListeningTests(unittest.TestCase):
                           **{str(n)+'p': 2 for n in [4, 6, *[23,25,27,29,31,33,37,39]]},
                           '21p': 3, 'vision5p': 2, 'vision6p': 2})
         keys = set(keys)
+        self.assertTrue(keys.isdisjoint({'sampler', 'sampler_3_turns'}))
         self.assertCountEqual(keys, durations.keys())
         self.assertCountEqual(keys, [f.stem for f in (LIBRARY / 'clips').glob('*.js')])
         for key in keys:
@@ -37,14 +38,13 @@ class ListeningTests(unittest.TestCase):
                 self.assertAlmostEqual(samples / rate, durations[key], places=6)
                 self.assertGreater(durations[key], 4)
 
-    def test_bach_and_canon_are_in_the_main_favorites_collection(self):
+    def test_bach_closes_the_main_favorites_collection(self):
         pieces, _ = catalog()
         groups = [p['group'] for p in pieces]
         self.assertNotIn('Earlier pieces', groups)
         favorites = [i for i, group in enumerate(groups) if group == 'Favorites']
         self.assertEqual(favorites, list(range(favorites[0], favorites[-1] + 1)))
-        self.assertEqual([pieces[i]['tracks'][0]['k'] for i in favorites[-2:]],
-                         ['rhythm-bach', 'sampler'])
+        self.assertEqual(pieces[favorites[-1]]['tracks'][0]['k'], 'rhythm-bach')
 
     def test_sources_follow_the_arrangement(self):
         pieces, _ = catalog()
@@ -60,8 +60,6 @@ class ListeningTests(unittest.TestCase):
                     if 'youtube.com/' in url:
                         self.assertTrue(label.startswith('YouTube · ') and len(label) > 12)
                         videos.add(url)
-                if track['k'] == 'sampler':
-                    self.assertTrue(links[0][1].endswith('/pachelbel_sampler.json'))
         self.assertEqual(videos, {
             'https://www.youtube.com/watch?v=JQ0YZTUGCKI',
             'https://www.youtube.com/watch?v=JpQkoHrSeA8',

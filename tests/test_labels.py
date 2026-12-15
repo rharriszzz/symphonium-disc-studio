@@ -14,9 +14,9 @@ NS = {"svg": "http://www.w3.org/2000/svg"}
 
 class LabelTests(unittest.TestCase):
     def test_print_and_cut_files_keep_the_same_layout(self):
-        combined = ET.fromstring(build_label_sheet_svg("PACHELBEL", "Sampler"))
-        cut = ET.fromstring(build_label_sheet_svg("PACHELBEL", "Sampler", mode="cut"))
-        printed = ET.fromstring(build_label_sheet_svg("PACHELBEL", "Sampler", mode="print"))
+        combined = ET.fromstring(build_label_sheet_svg("FAURÉ", "Pavane"))
+        cut = ET.fromstring(build_label_sheet_svg("FAURÉ", "Pavane", mode="cut"))
+        printed = ET.fromstring(build_label_sheet_svg("FAURÉ", "Pavane", mode="print"))
         self.assertEqual(len(cut.findall(".//svg:circle", NS)), 40)
         self.assertEqual(len(printed.findall(".//svg:text", NS)), 40)
         self.assertEqual(cut.findall(".//svg:text", NS), [])
@@ -31,7 +31,7 @@ class LabelTests(unittest.TestCase):
         )
 
     def test_text_stays_above_and_below_center_hole(self):
-        root = ET.fromstring(build_label_sheet_svg("PACHELBEL", "Sampler"))
+        root = ET.fromstring(build_label_sheet_svg("FAURÉ", "Pavane"))
         hole = root.findall(".//svg:circle", NS)[1]
         cy, radius = float(hole.attrib["cy"]), float(hole.attrib["r"])
         title, subtitle = root.findall(".//svg:text", NS)[:2]

@@ -38,6 +38,10 @@ const documents = {
   '/members/disc-notes.md':['disc-notes.md','text/markdown; charset=utf-8']
 }
 
+// Older member snapshots may still list the withdrawn public recordings.
+// Keep their stored bytes available to previously issued permanent links.
+const retired = new Set(['sampler','sampler_3_turns'])
+
 async function memberFile(env,name){
   const stored=await env.BUCKET.get('editions/'+env.ROOM_LIBRARY+'/'+name)
   if(!stored || !['catalog.js','discs.js'].includes(name))return stored
@@ -46,11 +50,13 @@ async function memberFile(env,name){
   const raw=await stored.text()
   const missing=Object.entries(supplements).filter(([key,{previous}])=>
     !raw.includes(JSON.stringify(key)) && raw.includes(JSON.stringify(previous)))
-  if(!missing.length)return new Response(raw)
+  const remove=[...retired].filter(key=>raw.includes(JSON.stringify(key)))
+  if(!missing.length && !remove.length)return new Response(raw)
   const source=edition['/'+name][1]
   if(name==='discs.js'){
     const prefix='const discs = '
     const data=JSON.parse(raw.slice(prefix.length))
+    for(const key of remove)delete data.layouts[key]
     const {layouts}=JSON.parse(source.slice(prefix.length))
     for(const [key,{previous}] of missing){
       if(data.layouts[previous])data.layouts[key]=layouts[key]
@@ -60,6 +66,12 @@ async function memberFile(env,name){
   const prefix='const pieces = ', divider='\nconst durations = '
   const unpack=text=>text.slice(prefix.length).split(divider).map(v=>JSON.parse(v))
   const [pieces,times]=unpack(raw)
+  for(const key of remove)delete times[key]
+  for(const piece of pieces){
+    if(!piece.tracks.some(t=>retired.has(t.k)))continue
+    piece.tracks=piece.tracks.filter(t=>!retired.has(t.k))
+    piece.tag=piece.tracks[0]?.title
+  }
   const [published,durations]=unpack(source)
   for(const [key,{previous}] of missing){
     const piece=pieces.find(p=>p.tracks[0]?.k===previous)
@@ -68,7 +80,7 @@ async function memberFile(env,name){
     piece.tracks.unshift(track)
     times[key]=durations[key]
   }
-  return new Response(prefix+JSON.stringify(pieces)+divider+JSON.stringify(times))
+  return new Response(prefix+JSON.stringify(pieces.filter(p=>p.tracks.length))+divider+JSON.stringify(times))
 }
 
 async function audio(env,hash,head){

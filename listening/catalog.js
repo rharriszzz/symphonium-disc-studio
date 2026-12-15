@@ -1028,38 +1028,6 @@ const pieces = [
     ]
   },
   {
-    "group": "Favorites",
-    "by": "Johann Pachelbel",
-    "title": "Canon in D",
-    "tag": "Ground bass · 20-tine sampler",
-    "star": false,
-    "links": [],
-    "tracks": [
-      {
-        "k": "sampler",
-        "title": "Sampler",
-        "body": "One strike on each of the twenty tines per turn.",
-        "kind": "Music box",
-        "comparison": false,
-        "spec": ""
-      },
-      {
-        "k": "sampler_3_turns",
-        "title": "Sampler · three turns",
-        "body": "One strike on each of the twenty tines per turn.",
-        "kind": "Music box",
-        "comparison": false,
-        "spec": ""
-      }
-    ],
-    "sources": [
-      [
-        "Original 20-tine ground pattern",
-        "https://symphonium-listening-room.rharriszzz.chatgpt.site/sources/pachelbel_sampler.json"
-      ]
-    ]
-  },
-  {
     "group": "Prokofiev",
     "by": "Sergei Prokofiev",
     "title": "Visions fugitives No. 1",
@@ -1280,8 +1248,6 @@ const durations = {
   "pav27": 28.126,
   "pav35": 28.126,
   "pav69": 28.126,
-  "sampler": 28.126,
-  "sampler_3_turns": 84.378,
   "all_20_tines": 30.295541666666665,
   "minimal_example": 28.126,
   "nouvelle-first": 28.126,

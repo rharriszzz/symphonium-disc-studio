@@ -2,7 +2,7 @@ import copy
 from pathlib import Path
 import unittest
 
-from symphonium_disc_maker.arrangement import load_arrangement, normalize_arrangement
+from symphonium_disc_maker.arrangement import normalize_arrangement
 from symphonium_disc_maker.geometry import load_geometry
 from symphonium_disc_maker.preflight import polygon_distance, prototype_preflight
 
@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class PreflightTests(unittest.TestCase):
     def setUp(self):
         self.geometry = load_geometry(ROOT / "geometry.json")
-        self.arrangement = normalize_arrangement(
-            load_arrangement(ROOT / "examples/pachelbel_sampler.json"), self.geometry)
+        scale = [{"track": i + 1, "time_seconds": 1.4 * i} for i in range(20)]
+        self.arrangement = normalize_arrangement({"events": scale}, self.geometry)
 
-    def test_sampler_has_positive_clearances_and_expected_entities(self):
+    def test_scale_has_positive_clearances_and_expected_entities(self):
         result = prototype_preflight(self.arrangement, self.geometry)
         self.assertEqual(result["expected_dxf_counts"], {"CIRCLE": 22, "LINE": 572})
         self.assertEqual(result["tracks_present"], list(range(1, 21)))
