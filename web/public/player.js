@@ -9,7 +9,7 @@ const pieceToken=shared ? location.hash.slice(1) : ''
 const originals=new Set((document.body?.dataset?.originals||'').split(' '))
 const factory = 'Factory discs'
 const params = new URLSearchParams(location.search)
-const collections = {factory, tests:'Tests'}
+const collections = {factory, tests:'Tests', 'bach-grieg':'Bach & Grieg'}
 function matches(p){
   if(group==='picks')return p.star
   return !group||p.group===group

@@ -2,7 +2,9 @@
 
 Design and audition interchangeable discs for the 20-note Mr. Christmas Holiday Symphonium. An independent project. All dimensions and repeat limits are experimental.
 
-[Listen in the Symphonium Listening Room](https://symphonium-listening-room.rharriszzz.chatgpt.site/) to hear 23 pieces and three mechanism tests. Choose a version, compare the music box with a modeled piano where available, or select a disc to inspect its holes.
+[Listen in the Symphonium Listening Room](https://symphonium-listening-room.rharriszzz.chatgpt.site/) to hear 28 pieces and three mechanism tests. Choose a version, compare the music box with a modeled piano where available, or select a disc to inspect its holes.
+
+[Play Bach and Grieg](https://symphonium-listening-room.rharriszzz.chatgpt.site/?collection=bach-grieg) to hear five pieces in order. The Musette and Bourrée II play both strains once. The cello Gavotte, Watchman’s Song and Bell Ringing use their openings. Each takes one 28.126-second turn. The [score credits](MUSIC.md) identify the historical editions. Rebuild the five arrangements and lossless recordings with `PYTHONPATH=src python3 scripts/bach_grieg.py`. Wheel reset remains untested, especially for the Musette’s quick repetitions.
 
 ## Licensing
 

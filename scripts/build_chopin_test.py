@@ -53,7 +53,7 @@ def restore(original, geo):
     return score, pairs
 
 
-def render(score, geo, key=KEY):
+def render(score, geo, key=KEY, *, peak=29000):
     import numpy as np
     from scipy.io import wavfile
     from render_physical_discs import RATE, mix_score
@@ -66,7 +66,7 @@ def render(score, geo, key=KEY):
         bank.append(wave.astype(float))
     mix = mix_score(score['events'], round(score['revolution_seconds'] * RATE), bank, loop=True)
     # Same peak and RMS limits as the other Op. 10 auditions.
-    pcm = np.rint(mix * min(29000 / np.max(abs(mix)), 2600 / mix.std())).astype('<i2')
+    pcm = np.rint(mix * min(peak / np.max(abs(mix)), 2600 / mix.std())).astype('<i2')
     return write_clip(key, pcm, RATE)
 
 

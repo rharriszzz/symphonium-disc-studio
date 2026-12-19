@@ -15,9 +15,12 @@ SHARED = ['MUSIC.md','rights.json','LICENSE.txt','piano-keys.json','index.html',
           'sources/minimal_example.json','sources/tine-sequence.txt']
 
 
-# This public take was released after the last storage snapshot. Keep it
+# These public recordings postdate the last storage snapshot. Keep them
 # available by digest for existing links until the MP3 is provisioned in R2.
-SUPPLEMENTS = {'prelude17-clear': 'rhythm-prelude17'}
+# Map new takes to their previous default. New standalone pieces use the
+# existing Bach entry to identify the full collection in older snapshots.
+NEW_PIECES = ('bach-musette', 'bach-gavotte', 'grieg-watchman', 'bach-bourree', 'grieg-bells')
+SUPPLEMENTS = {'prelude17-clear': 'rhythm-prelude17', **dict.fromkeys(NEW_PIECES, 'rhythm-bach')}
 
 
 def public_files():
@@ -57,7 +60,7 @@ def main():
         audio = (Path('public') / name).read_bytes()
         digest = edition['/'+name][1]
         assert hashlib.sha256(audio).hexdigest() == digest
-        supplements[key] = dict(previous=previous, digest=digest,
+        supplements[key] = dict(anchor=previous, standalone=key in NEW_PIECES, digest=digest,
                                 audio=base64.b64encode(audio).decode())
     worker = 'const supplements='+json.dumps(supplements)+'\n'+Path('worker.js').read_text()
     dest = Path('dist')

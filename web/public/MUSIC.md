@@ -885,3 +885,43 @@ Original mechanical pattern · scale or three-note calibration test Expected plu
 Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.
 
 - Three-note test · source · https://symphonium-listening-room.rharriszzz.chatgpt.site/sources/minimal_example.json
+
+## Johann Sebastian Bach · Gavotte II (Musette) · English Suite No. 3 · BWV 808 · Both strains in C major (bach-musette)
+
+Bach-Gesellschaft Ausgabe, vol. 45/1, ed. Ernst Naumann, Breitkopf & Härtel, Leipzig, 1895, pp. 38–39. PDF page 9. Hand-entered from the printed edition. The tune moves above a low drone and a walking inner part. Both strains play once. The hands move an extra octave apart, and the closing chord leaves out the fifth and the low drone. Retimed to one 28.126-second turn.
+
+Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.
+
+- [Score · BWV 808 · Naumann, 1895](https://s9.imslp.org/files/imglnks/usimg/5/51/IMSLP02096-BWV0808.pdf#page=9)
+
+## Johann Sebastian Bach · Gavotte I · Cello Suite No. 6 · BWV 1012 · Opening phrase in C major (bach-gavotte)
+
+Bach-Gesellschaft Ausgabe, vol. 27/1, ed. Alfred Dörffel, Breitkopf & Härtel, Leipzig, 1879. Suite VI. PDF page 37. Hand-entered from the printed edition. The pickup leads into eight bars of chords and answering runs. The last two melody notes in bars 1 and 5 arrive an eighth note early, leaving a breath before the next downbeat. Retimed to one 28.126-second turn.
+
+Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.
+
+- [Score · BWV 1012 · Dörffel, 1879](https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP12165-Bach_-_Sechs_Suiten_F%C3%BCr_Violoncello.pdf#page=37)
+
+## Edvard Grieg · Watchman’s Song · Lyric Pieces · Op. 12 No. 3 · Opening phrase in C major (grieg-watchman)
+
+Klavierwerke, vol. I, ed. Hermann Kretzschmar, C. F. Peters, Leipzig, no. 3100, plate 8800. Op. 12 No. 3. PDF page 4. Hand-entered from the printed edition. The call in octaves opens into chords spanning the full range of the comb. The pickup and first eight bars move together from E major to C major. Retimed to one 28.126-second turn.
+
+Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.
+
+- [Score · Op. 12 · Peters](https://s9.imslp.org/files/imglnks/usimg/b/be/IMSLP00179-Grieg_-_Lyric_Pieces%2C_Op_12.pdf#page=4)
+
+## Johann Sebastian Bach · Bourrée II · Cello Suite No. 4 · BWV 1010 · Complete dance in C major (bach-bourree)
+
+Bach-Gesellschaft Ausgabe, vol. 27/1, ed. Alfred Dörffel, Breitkopf & Härtel, Leipzig, 1879. Suite IV. PDF page 23. Hand-entered from the printed edition. Both sections play once. The melody rises into the upper register, then the opening figure returns. The whole dance moves together from E-flat major to C major. Retimed to one 28.126-second turn.
+
+Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.
+
+- [Score · BWV 1010 · Dörffel, 1879](https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP12165-Bach_-_Sechs_Suiten_F%C3%BCr_Violoncello.pdf#page=23)
+
+## Edvard Grieg · Bell Ringing · Lyric Pieces · Op. 54 No. 6 · First twelve bars in C major (grieg-bells)
+
+Klavierwerke, vol. I, ed. Hermann Kretzschmar, C. F. Peters, Leipzig, no. 3100, plate 8800. Op. 54 No. 6. PDF page 21. Hand-entered from the printed edition. Open fifths in the lower part set a steady pulse. The higher bells answer between the beats. The hands move an octave closer together and six grace notes drop out. Retimed to one 28.126-second turn.
+
+Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.
+
+- [Score · Op. 54 · Peters](https://s9.imslp.org/files/imglnks/usimg/4/45/IMSLP00183-Grieg_-_Lyric_Pieces%2C_Op_54.pdf#page=21)

@@ -615,6 +615,126 @@ const pieces = [
     ]
   },
   {
+    "group": "Bach & Grieg",
+    "by": "Johann Sebastian Bach",
+    "title": "Gavotte II (Musette)",
+    "tag": "English Suite No. 3 · BWV 808",
+    "star": true,
+    "links": [],
+    "tracks": [
+      {
+        "k": "bach-musette",
+        "title": "Both strains in C major",
+        "body": "The tune moves above a low drone and a walking inner part. Both strains play once. The hands move an extra octave apart, and the closing chord leaves out the fifth and the low drone.",
+        "kind": "Music box",
+        "spec": "160 plucks · 0.303 mm minimum gap · reset untested",
+        "comparison": false
+      }
+    ],
+    "sources": [
+      [
+        "Score · BWV 808 · Naumann, 1895",
+        "https://s9.imslp.org/files/imglnks/usimg/5/51/IMSLP02096-BWV0808.pdf#page=9"
+      ]
+    ]
+  },
+  {
+    "group": "Bach & Grieg",
+    "by": "Johann Sebastian Bach",
+    "title": "Gavotte I",
+    "tag": "Cello Suite No. 6 · BWV 1012",
+    "star": true,
+    "links": [],
+    "tracks": [
+      {
+        "k": "bach-gavotte",
+        "title": "Opening phrase in C major",
+        "body": "The pickup leads into eight bars of chords and answering runs. The last two melody notes in bars 1 and 5 arrive an eighth note early, leaving a breath before the next downbeat.",
+        "kind": "Music box",
+        "spec": "76 plucks · 3.056 mm minimum gap · reset untested",
+        "comparison": false
+      }
+    ],
+    "sources": [
+      [
+        "Score · BWV 1012 · Dörffel, 1879",
+        "https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP12165-Bach_-_Sechs_Suiten_F%C3%BCr_Violoncello.pdf#page=37"
+      ]
+    ]
+  },
+  {
+    "group": "Bach & Grieg",
+    "by": "Edvard Grieg",
+    "title": "Watchman’s Song",
+    "tag": "Lyric Pieces · Op. 12 No. 3",
+    "star": true,
+    "links": [],
+    "tracks": [
+      {
+        "k": "grieg-watchman",
+        "title": "Opening phrase in C major",
+        "body": "The call in octaves opens into chords spanning the full range of the comb. The pickup and first eight bars move together from E major to C major.",
+        "kind": "Music box",
+        "spec": "81 plucks · 0.055 mm minimum gap · reset untested",
+        "comparison": false
+      }
+    ],
+    "sources": [
+      [
+        "Score · Op. 12 · Peters",
+        "https://s9.imslp.org/files/imglnks/usimg/b/be/IMSLP00179-Grieg_-_Lyric_Pieces%2C_Op_12.pdf#page=4"
+      ]
+    ]
+  },
+  {
+    "group": "Bach & Grieg",
+    "by": "Johann Sebastian Bach",
+    "title": "Bourrée II",
+    "tag": "Cello Suite No. 4 · BWV 1010",
+    "star": true,
+    "links": [],
+    "tracks": [
+      {
+        "k": "bach-bourree",
+        "title": "Complete dance in C major",
+        "body": "Both sections play once. The melody rises into the upper register, then the opening figure returns. The whole dance moves together from E-flat major to C major.",
+        "kind": "Music box",
+        "spec": "63 plucks · 0.052 mm minimum gap · reset untested",
+        "comparison": false
+      }
+    ],
+    "sources": [
+      [
+        "Score · BWV 1010 · Dörffel, 1879",
+        "https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP12165-Bach_-_Sechs_Suiten_F%C3%BCr_Violoncello.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "group": "Bach & Grieg",
+    "by": "Edvard Grieg",
+    "title": "Bell Ringing",
+    "tag": "Lyric Pieces · Op. 54 No. 6",
+    "star": true,
+    "links": [],
+    "tracks": [
+      {
+        "k": "grieg-bells",
+        "title": "First twelve bars in C major",
+        "body": "Open fifths in the lower part set a steady pulse. The higher bells answer between the beats. The hands move an octave closer together and six grace notes drop out.",
+        "kind": "Music box",
+        "spec": "80 plucks · 2.561 mm minimum gap · reset untested",
+        "comparison": false
+      }
+    ],
+    "sources": [
+      [
+        "Score · Op. 54 · Peters",
+        "https://s9.imslp.org/files/imglnks/usimg/4/45/IMSLP00183-Grieg_-_Lyric_Pieces%2C_Op_54.pdf#page=21"
+      ]
+    ]
+  },
+  {
     "group": "Favorites",
     "by": "Gabriel Fauré",
     "title": "Pavane, Op. 50",
@@ -1279,5 +1399,10 @@ const durations = {
   "rhythm-franck": 28.126,
   "rhythm-franck-threep": 28.126,
   "rhythm-franck-three": 28.126,
-  "prelude17-clear": 28.126
+  "prelude17-clear": 28.126,
+  "bach-musette": 28.126,
+  "bach-gavotte": 28.126,
+  "grieg-watchman": 28.126,
+  "bach-bourree": 28.126,
+  "grieg-bells": 28.126
 }

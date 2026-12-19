@@ -307,3 +307,46 @@ test('older member catalogs retain only the other arrangement when the sampler i
   const shared=await (await request('/shared/piece',link,'GET',prior)).json()
   assert.deepEqual(shared.piece.tracks,[track])
 })
+
+test('the five new titles play and share from a pre-release member snapshot',async()=>{
+  const expected=['bach-musette','bach-gavotte','grieg-watchman','bach-bourree','grieg-bells']
+  const docs=read('public/catalog.js').slice('const pieces = '.length).split('\nconst durations = ')
+  const [pieces,times]=docs.map(v=>JSON.parse(v))
+  const added=pieces.filter(p=>p.group==='Bach & Grieg')
+  assert.deepEqual(added.map(p=>p.tracks[0].k),expected)
+  const before=pieces.filter(p=>p.group!=='Bach & Grieg')
+  const data=JSON.parse(read('public/discs.js').slice('const discs = '.length))
+  const old=structuredClone(data)
+  const missing=new Set()
+  for(const key of expected){
+    delete times[key]
+    delete old.layouts[key]
+    missing.add('mp3/'+hash(readFileSync('public/audio/'+key+'.mp3')))
+  }
+  const prior={...makeStore(),ROOM_LIBRARY:'e'.repeat(64)}
+  const base='editions/'+prior.ROOM_LIBRARY+'/'
+  storage.set(base+'catalog.js',Buffer.from('const pieces = '+JSON.stringify(before)+'\nconst durations = '+JSON.stringify(times)))
+  storage.set(base+'discs.js',Buffer.from('const discs = '+JSON.stringify(old)))
+  storage.set(base+'audio.json',Buffer.from('{}'))
+  prior.BUCKET.get=k=>missing.has(k)?null:env.BUCKET.get(k)
+  const catalog=await (await request('/members/catalog.js',owner,'GET',prior)).text()
+  const [songs,clock]=catalog.slice('const pieces = '.length).split('\nconst durations = ').map(v=>JSON.parse(v))
+  assert.deepEqual(songs,pieces)
+  assert.deepEqual(clock,clips)
+  const geometry=await (await request('/members/discs.js',owner,'GET',prior)).text()
+  assert.deepEqual(JSON.parse(geometry.slice('const discs = '.length)),data)
+  for(const p of added){
+    const key=p.tracks[0].k, path='/audio/'+key+'.mp3'
+    const result=await request(endpoint(p),publishing,'POST',prior)
+    assert.equal(result.status,200)
+    const link={'X-Piece-Link':(await result.text()).split('#')[1]}
+    const shared=await (await request('/shared/piece',link,'GET',prior)).json()
+    assert.deepEqual(shared.piece,p)
+    assert.deepEqual(shared.discs.layouts,{[key]:data.layouts[key]})
+    for(const [prefix,auth] of [['',{}],['',owner],['/shared',link]]){
+      const res=await request(prefix+path,auth,'GET',prior)
+      assert.equal(res.status,200)
+      assert.equal(hash(Buffer.from(await res.arrayBuffer())),hash(readFileSync('public'+path)))
+    }
+  }
+})

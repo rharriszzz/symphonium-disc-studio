@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 
 # Stable player clip IDs mapped to event files, independent of menu order.
 SCORES = {
+    'bach-grieg': {key:key for key in (
+        'bach-musette', 'bach-gavotte', 'grieg-watchman', 'bach-bourree', 'grieg-bells')},
     'op10': {'op10-repeats':'restored', '2':'compact', '4':'opening', '6':'brisk'},
     'etudes': {'15':'2'},
     'chopin': {'prelude17-clear':'prelude17-clear',

@@ -2070,5 +2070,95 @@
     "duration": 28.126,
     "midi_sha256": null,
     "flac_wrapper_sha256": "62bda89cf690f6c28b6d8fe52cd60f05a76d9bd7b81bc7f80e8a36a89fd44362"
+  },
+  {
+    "clip": "bach-musette",
+    "composer": "Johann Sebastian Bach",
+    "work": "Gavotte II (Musette) · English Suite No. 3 · BWV 808",
+    "version": "Both strains in C major",
+    "source": "Bach-Gesellschaft Ausgabe, vol. 45/1, ed. Ernst Naumann, Breitkopf & Härtel, Leipzig, 1895, pp. 38–39. PDF page 9. Hand-entered from the printed edition.",
+    "links": [
+      [
+        "Score · BWV 808 · Naumann, 1895",
+        "https://s9.imslp.org/files/imglnks/usimg/5/51/IMSLP02096-BWV0808.pdf#page=9"
+      ]
+    ],
+    "changes": "The tune moves above a low drone and a walking inner part. Both strains play once. The hands move an extra octave apart, and the closing chord leaves out the fifth and the low drone. Retimed to one 28.126-second turn.",
+    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
+    "duration": 28.126,
+    "midi_sha256": null,
+    "flac_wrapper_sha256": "9c6d4078dc52ed3c76c183283f95375bcf2551efb0a5ab314800ec4c9ce1a684"
+  },
+  {
+    "clip": "bach-gavotte",
+    "composer": "Johann Sebastian Bach",
+    "work": "Gavotte I · Cello Suite No. 6 · BWV 1012",
+    "version": "Opening phrase in C major",
+    "source": "Bach-Gesellschaft Ausgabe, vol. 27/1, ed. Alfred Dörffel, Breitkopf & Härtel, Leipzig, 1879. Suite VI. PDF page 37. Hand-entered from the printed edition.",
+    "links": [
+      [
+        "Score · BWV 1012 · Dörffel, 1879",
+        "https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP12165-Bach_-_Sechs_Suiten_F%C3%BCr_Violoncello.pdf#page=37"
+      ]
+    ],
+    "changes": "The pickup leads into eight bars of chords and answering runs. The last two melody notes in bars 1 and 5 arrive an eighth note early, leaving a breath before the next downbeat. Retimed to one 28.126-second turn.",
+    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
+    "duration": 28.126,
+    "midi_sha256": null,
+    "flac_wrapper_sha256": "0a7f52c6e78e1cc317178d7bca4f69128ba63a544e4724aa819ff71ce1e9c146"
+  },
+  {
+    "clip": "grieg-watchman",
+    "composer": "Edvard Grieg",
+    "work": "Watchman’s Song · Lyric Pieces · Op. 12 No. 3",
+    "version": "Opening phrase in C major",
+    "source": "Klavierwerke, vol. I, ed. Hermann Kretzschmar, C. F. Peters, Leipzig, no. 3100, plate 8800. Op. 12 No. 3. PDF page 4. Hand-entered from the printed edition.",
+    "links": [
+      [
+        "Score · Op. 12 · Peters",
+        "https://s9.imslp.org/files/imglnks/usimg/b/be/IMSLP00179-Grieg_-_Lyric_Pieces%2C_Op_12.pdf#page=4"
+      ]
+    ],
+    "changes": "The call in octaves opens into chords spanning the full range of the comb. The pickup and first eight bars move together from E major to C major. Retimed to one 28.126-second turn.",
+    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
+    "duration": 28.126,
+    "midi_sha256": null,
+    "flac_wrapper_sha256": "87418795f1808ff2fd7ef4fe7794fef1fdfc2da0e876c1682ffc3d5bf57f9ef9"
+  },
+  {
+    "clip": "bach-bourree",
+    "composer": "Johann Sebastian Bach",
+    "work": "Bourrée II · Cello Suite No. 4 · BWV 1010",
+    "version": "Complete dance in C major",
+    "source": "Bach-Gesellschaft Ausgabe, vol. 27/1, ed. Alfred Dörffel, Breitkopf & Härtel, Leipzig, 1879. Suite IV. PDF page 23. Hand-entered from the printed edition.",
+    "links": [
+      [
+        "Score · BWV 1010 · Dörffel, 1879",
+        "https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP12165-Bach_-_Sechs_Suiten_F%C3%BCr_Violoncello.pdf#page=23"
+      ]
+    ],
+    "changes": "Both sections play once. The melody rises into the upper register, then the opening figure returns. The whole dance moves together from E-flat major to C major. Retimed to one 28.126-second turn.",
+    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
+    "duration": 28.126,
+    "midi_sha256": null,
+    "flac_wrapper_sha256": "78df0fd22a720a25bc20fd7ad6985100feda1e0e63df6094a61a782cd9339909"
+  },
+  {
+    "clip": "grieg-bells",
+    "composer": "Edvard Grieg",
+    "work": "Bell Ringing · Lyric Pieces · Op. 54 No. 6",
+    "version": "First twelve bars in C major",
+    "source": "Klavierwerke, vol. I, ed. Hermann Kretzschmar, C. F. Peters, Leipzig, no. 3100, plate 8800. Op. 54 No. 6. PDF page 21. Hand-entered from the printed edition.",
+    "links": [
+      [
+        "Score · Op. 54 · Peters",
+        "https://s9.imslp.org/files/imglnks/usimg/4/45/IMSLP00183-Grieg_-_Lyric_Pieces%2C_Op_54.pdf#page=21"
+      ]
+    ],
+    "changes": "Open fifths in the lower part set a steady pulse. The higher bells answer between the beats. The hands move an octave closer together and six grace notes drop out. Retimed to one 28.126-second turn.",
+    "terms": "Historical music or original exercise. The project reserves any rights it holds in new contributions. No rights are claimed in underlying public-domain music.",
+    "duration": 28.126,
+    "midi_sha256": null,
+    "flac_wrapper_sha256": "02afe14c775550ba1431c3162f39b2fb44024192fc9321298f26d183617277dc"
   }
 ]
